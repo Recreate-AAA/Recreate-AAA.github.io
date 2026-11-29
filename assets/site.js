@@ -82,6 +82,22 @@
     onLanguage.forEach((update) => update());
   });
 
+  /* The nav marks the section that crosses a line a little above the middle of the window. */
+  const navLinks = [...document.querySelectorAll(".nav__links a")];
+  const navSections = navLinks.map((link) => $(link.getAttribute("href")));
+  const sectionsInView = new Set();
+  const sectionWatch = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) sectionsInView.add(entry.target);
+      else sectionsInView.delete(entry.target);
+    }
+    navLinks.forEach((link, index) => {
+      if (sectionsInView.has(navSections[index])) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-40% 0px -60% 0px" });
+  navSections.forEach((section) => sectionWatch.observe(section));
+
   /* Copy link */
   const shareUrl = window.SITE_SHARE_URL || location.href.split("#")[0];
   for (const button of document.querySelectorAll("[data-copy-link]")) {
@@ -103,7 +119,10 @@
     });
   }
 
-  /* The hero: one side-by-side clip drawn onto two frames, so original and recreation can never drift apart. */
+  /* The hero: one side-by-side clip drawn onto two frames, so original and recreation can never drift apart.
+     Every game on the page can be watched here, in the order the cards run. A game whose two sides are not the
+     same inputs says so on its recreation label, and one whose clip carries its own labels shows none. */
+  const LABELS = [["Original", "label-original"], ["Recreation", "label-recreation"]];
   const HERO = {
     elden: {
       src: "media/elden/demo.mp4", start: 4, link: "games/elden/",
@@ -115,15 +134,37 @@
       stills: ["media/figures/hero-gta-original.webp", "media/figures/hero-gta-recreation.webp"],
       alt: [["A shooter behind a car, aiming at a police truck"], ["The recreation at the same moment"]],
     },
-    celeste: {
-      src: celesteClip("ckpt0-wavedash").src,
-      stills: ["media/figures/hero-celeste-original.webp", "media/figures/hero-celeste-recreation.webp"],
-      alt: [["The original Celeste, Madeline at the start of Chapter 1"], ["The recreation of the same screen at the same input time"]],
+    nier: {
+      src: "media/nier/demo.mp4",
+      stills: ["media/figures/nier-original.webp", "media/figures/nier-recreation.webp"],
+      alt: [["The original NieR:Automata: 2B and 9S facing the Amusement Park Goliath Tank", "alt-nier-a"], ["The recreation at the same moment", "alt-nier-b"]],
+    },
+    odyssey: {
+      src: "media/odyssey/demo.mp4", tags: false,
+      stills: ["media/figures/odyssey-original.webp", "media/figures/odyssey-recreation.webp"],
+      alt: [["The original Assassin's Creed Odyssey: the eagle Ikaros gliding over a village", "alt-odyssey-a"], ["The recreation at the same moment", "alt-odyssey-b"]],
+    },
+    sekiro: {
+      src: "media/sekiro/demo.mp4",
+      stills: ["media/figures/sekiro-original.webp", "media/figures/sekiro-recreation.webp"],
+      alt: [["The original Sekiro: Wolf heading out from the Dilapidated Temple", "alt-sekiro-a"], ["The recreation on the same route", "alt-sekiro-b"]],
+      labels: [null, ["Recreation, same route", "label-recreation-route"]],
     },
     sf6: {
       src: sf6Clip("04").src,
       stills: ["media/figures/hero-sf6-original.webp", "media/figures/hero-sf6-recreation.webp"],
       alt: [["The original Street Fighter 6, Ryu throwing a Hadoken at Ken"], ["The recreation at the same input time, throwing the same Hadoken"]],
+    },
+    celeste: {
+      src: celesteClip("ckpt0-wavedash").src,
+      stills: ["media/figures/hero-celeste-original.webp", "media/figures/hero-celeste-recreation.webp"],
+      alt: [["The original Celeste, Madeline at the start of Chapter 1"], ["The recreation of the same screen at the same input time"]],
+    },
+    pvz: {
+      src: "media/pvz/demo.mp4",
+      stills: ["media/figures/pvz-original.webp", "media/figures/pvz-recreation.webp"],
+      alt: [["The original Plants vs. Zombies: pool level 3-7, a zombie walking up to a Squash", "alt-pvz-a"], ["An agent playing the recreation of the same level", "alt-pvz-b"]],
+      labels: [null, ["Recreation, played by an agent", "label-recreation-agent"]],
     },
   };
 
@@ -134,6 +175,8 @@
       this.stills = this.frames.map((frame) => $(".frame__still", frame));
       this.canvases = this.frames.map((frame) => $("canvas", frame));
       this.contexts = this.canvases.map((canvas) => canvas.getContext("2d"));
+      this.tags = this.frames.map((frame) => $(".tag", frame));
+      this.switcher = $(".switch");
       this.playButton = $("#hero-play");
       this.clockNode = $("#hero-clock");
       this.seekInput = $("#hero-seek");
@@ -178,7 +221,14 @@
     select(id) {
       const game = HERO[id];
       this.id = id;
-      setPressed(this.buttons, this.buttons.find((button) => button.dataset.game === id));
+      const pressed = this.buttons.find((button) => button.dataset.game === id);
+      setPressed(this.buttons, pressed);
+      /* Bring the chosen name into the row where the names scroll, without moving the page. */
+      const item = pressed.parentElement;
+      const { scrollLeft, clientWidth } = this.switcher;
+      if (item.offsetLeft < scrollLeft + 28 || item.offsetLeft + item.offsetWidth > scrollLeft + clientWidth - 40) {
+        this.switcher.scrollLeft = Math.max(0, item.offsetLeft - 28);
+      }
       this.stills.forEach((still, index) => { still.src = game.stills[index]; });
       this.canvases.forEach((canvas) => canvas.classList.remove("is-live"));
       this.link.hidden = !game.link;
@@ -194,6 +244,10 @@
     label() {
       const game = HERO[this.id];
       this.stills.forEach((still, index) => { still.alt = tr(...game.alt[index]); });
+      this.tags.forEach((tag, index) => {
+        tag.hidden = game.tags === false;
+        tag.textContent = tr(...(game.labels?.[index] ?? LABELS[index]));
+      });
       this.showState();
     }
 
@@ -308,16 +362,14 @@
       } }), null, "Wipe");
       const views = [splitButton, wipeButton];
       this.splitButton = splitButton;
-      this.seekInput = bind(el("input", { class: "seek", type: "range", min: "0", max: "1", step: "0.05", value: "0",
+      this.seekInput = bind(el("input", { class: "scrub", type: "range", min: "0", max: "1", step: "0.05", value: "0",
         oninput: () => this.seek(Number(this.seekInput.value)) }), "aria-label", "Seek through the recording");
       this.bar = el("div", { class: "player__bar" },
         this.playButton,
         this.time,
-        el("div", { class: "player__spacer" }),
+        this.seekInput,
         bind(el("div", { class: "seg", role: "group" }, ...views), "aria-label", "View"));
-      this.node = el("div", { class: "player", "data-view": "split" },
-        el("div", { class: "player__labels" }, bind(el("span"), null, "Original", "label-original"), bind(el("span"), null, "Recreation", "label-recreation")),
-        this.screen, this.seekInput, this.bar);
+      this.node = el("div", { class: "player", "data-view": "split" }, this.screen, this.bar);
       this.root.append(this.node);
 
       const toggle = () => (this.video.paused ? this.play() : this.pause());
@@ -470,7 +522,7 @@
     }
   }
 
-  /* Game cards: one clip drawn onto the card's two frames, original above recreation. Each plays while it is in view. */
+  /* Game cards: one clip drawn onto the card's two frames, original on the left and recreation on the right. Each plays while it is in view. */
   const startReel = (root, clips) => {
     const contexts = [...root.querySelectorAll(".game__media canvas")].map((canvas) => canvas.getContext("2d"));
     const button = $(".game__play", root);
@@ -533,6 +585,26 @@
       else video.pause();
     }, { threshold: 0.3 }).observe(root);
   };
+  /* A card's pair opens its game in the hero: the grid says which games there are, the hero is where to look closely. */
+  const opensInHero = (root, id) => {
+    const button = el("button", { class: "game__open", type: "button", onclick: () => {
+      hero.select(id);
+      hero.play();
+      scrollTo({ top: 0 });
+      hero.playButton.focus({ preventScroll: true });
+    } });
+    const label = () => {
+      const text = fill(tr("Watch {game} in the large player"), { game: $("h3", root).textContent });
+      button.setAttribute("aria-label", text);
+      button.title = text;
+    };
+    label();
+    onLanguage.push(label);
+    $(".game__media", root).append(button);
+  };
+  for (const [card, id] of [["elden", "elden"], ["gta", "gta"], ["nier", "nier"], ["odyssey", "odyssey"], ["sekiro", "sekiro"], ["sf6", "sf6"], ["celeste-card", "celeste"], ["pvz", "pvz"]]) {
+    opensInHero($(`#${card}`), id);
+  }
   startReel($("#elden"), [{ src: "media/elden/demo.mp4" }]);
   startReel($("#gta"), [{ src: "media/gta/demo.mp4" }]);
   startReel($("#celeste-card"), [celesteClip("ckpt0-wavedash")]);
@@ -584,11 +656,16 @@
   const renderTally = (box, clip) => {
     const checks = outcomes(clip);
     box.textContent = fill(tr("{pass} of {total} outcome checks pass"), { pass: passes(checks), total: checks.length });
+    /* The list under it shows failures too, so the headline says how many of all the checks pass. */
+    box.append(el("small", { text: fill(tr("{pass} of all {total} checks pass"), { pass: passes(clip.verdicts), total: clip.verdicts.length }) }));
     if (clip.group === "hidden") box.append(el("small", { text: tr("The agent never saw this one.") }));
   };
 
   /* The eval example: a recording the agent never saw, with every one of the judge's checks, passes and failures, in the order they happen.
-     Each folds open on its reason, and the current one follows playback. Checks whose reason names no time come last. */
+     Each folds open on its reason, and the current one follows playback. Checks whose reason names no time come last.
+     The checks fill one list per column, so a reason that folds open lengthens its own column and moves nothing in the others. */
+  const WIDE = matchMedia("(min-width: 1360px)");
+  const MEDIUM = matchMedia("(min-width: 900px)");
   const exampleClip = celesteClip("ckpt0-berry");
   const examplePlayer = new ComparePlayer($("#example-player"));
   const exampleChecks = exampleClip.verdicts
@@ -598,8 +675,7 @@
   const openChecks = new Set();
   let exampleNow = Math.max(0, exampleChecks.findIndex(({ verdict }) => verdict.title === "Berry contact"));
   const showExampleNow = () => {
-    [...$("#example-checks").children].forEach((row, index) => {
-      const summary = row.firstChild.firstChild;
+    document.querySelectorAll("#example-checks summary").forEach((summary, index) => {
       if (index === exampleNow) summary.setAttribute("aria-current", "true");
       else summary.removeAttribute("aria-current");
     });
@@ -613,7 +689,7 @@
   };
   const renderExample = () => {
     renderTally($("#example-tally"), exampleClip);
-    $("#example-checks").replaceChildren(...exampleChecks.map(({ verdict, at }, index) => el("li", {},
+    const rows = exampleChecks.map(({ verdict, at }, index) => el("li", {},
       el("details", {
         class: "check",
         ontoggle: (event) => (event.currentTarget.open ? openChecks.add(verdict.title) : openChecks.delete(verdict.title)),
@@ -630,12 +706,18 @@
       el("span", { class: "check__name" }, el("b", { text: tr(verdict.title, `check:${verdict.title}`) }), el("small", { text: tr(verdict.focus) })),
       el("span", { class: "check__at", text: at === null ? "" : clock(at) }),
       icon("chevron")),
-      el("div", { class: "check__why" }, el("b", { text: tr("Judge: ") }), ...renderReason(tr(verdict.r, `why:${verdict.title}`), exampleClip, examplePlayer))))));
+      el("div", { class: "check__why" }, el("b", { text: tr("Judge: ") }), ...renderReason(tr(verdict.r, `why:${verdict.title}`), exampleClip, examplePlayer)))));
+    const columns = WIDE.matches ? 3 : MEDIUM.matches ? 2 : 1;
+    const each = Math.ceil(rows.length / columns);
+    $("#example-checks").replaceChildren(...Array.from({ length: columns }, (_, column) =>
+      el("ol", { start: String(column * each + 1) }, ...rows.slice(column * each, (column + 1) * each))));
     showExampleNow();
     $("#example-note").textContent = tr("Outcome: did the same thing happen? Visual: does it look the same? The agent draws its own art.");
   };
   renderExample();
   onLanguage.push(renderExample);
+  WIDE.addEventListener("change", renderExample);
+  MEDIUM.addEventListener("change", renderExample);
   examplePlayer.onSync = () => { if (!examplePlayer.video.paused) followExample(); };
   examplePlayer.video.addEventListener("seeked", followExample);
   examplePlayer.load(exampleClip, { play: !reducedMotion });

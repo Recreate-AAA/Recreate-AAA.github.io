@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= whenever an asset changes, so a cached stylesheet or script never meets newer HTML. -->
-<link rel="stylesheet" href="assets/site.css?v=20261128c">
+<link rel="stylesheet" href="assets/site.css?v=20261128i">
 </head>
 <body>
 
@@ -71,8 +71,12 @@
       <ul class="switch" role="group" aria-label="Choose a game" data-t-aria="switch-label">
         <li><button type="button" data-game="elden" aria-pressed="true" data-t="game-elden">Elden Ring</button></li>
         <li><button type="button" data-game="gta" aria-pressed="false">GTA VI</button></li>
-        <li><button type="button" data-game="celeste" aria-pressed="false" data-t="game-celeste">Celeste</button></li>
+        <li><button type="button" data-game="nier" aria-pressed="false" data-t="game-nier">NieR:Automata</button></li>
+        <li><button type="button" data-game="odyssey" aria-pressed="false" data-t="game-odyssey">Assassin's Creed Odyssey</button></li>
+        <li><button type="button" data-game="sekiro" aria-pressed="false" data-t="game-sekiro">Sekiro</button></li>
         <li><button type="button" data-game="sf6" aria-pressed="false" data-t="game-sf6">Street Fighter 6</button></li>
+        <li><button type="button" data-game="celeste" aria-pressed="false" data-t="game-celeste">Celeste</button></li>
+        <li><button type="button" data-game="pvz" aria-pressed="false" data-t="game-pvz">Plants vs. Zombies</button></li>
       </ul>
       <a class="bar__link" id="hero-link" href="games/elden/" target="_blank" rel="noopener"><span data-t="play-recreation">Play the recreation</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
@@ -81,7 +85,7 @@
 
 <section class="section" id="video" aria-labelledby="video-title">
   <div class="wrap">
-    <div class="section__head">
+    <div class="section__head halves">
       <h2 id="video-title">Video 2 Game</h2>
       <div class="section__aside">
         <p data-t="video-lead">An agent pipeline: one skill to game anything.</p>
@@ -94,11 +98,11 @@
       </div>
     </div>
 
-    <ul class="games">
+    <ul class="games halves">
       <li class="game" id="elden">
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/elden-original.webp" alt="The original Elden Ring: Radahn above the arena among floating purple rocks" data-t-alt="alt-elden-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/elden-recreation.webp" alt="The recreation at the same moment" data-t-alt="alt-elden-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/elden-original.webp" alt="The original Elden Ring: Radahn above the arena among floating purple rocks" data-t-alt="alt-elden-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/elden-recreation.webp" alt="The recreation at the same moment" data-t-alt="alt-elden-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-elden">Elden Ring</h3>
@@ -107,8 +111,8 @@
       </li>
       <li class="game" id="gta">
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/gta-original.webp" alt="A police truck chasing the car as the shooter fires back" data-t-alt="alt-gta-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/gta-recreation.webp" alt="The recreation at the same moment" data-t-alt="alt-gta-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/gta-original.webp" alt="A police truck chasing the car as the shooter fires back" data-t-alt="alt-gta-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/gta-recreation.webp" alt="The recreation at the same moment" data-t-alt="alt-gta-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3>GTA VI</h3>
@@ -116,8 +120,8 @@
       </li>
       <li class="game" id="nier">
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/nier-original.webp" alt="The original NieR:Automata: 2B and 9S facing the Amusement Park Goliath Tank" data-t-alt="alt-nier-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/nier-recreation.webp" alt="The recreation at the same moment" data-t-alt="alt-nier-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/nier-original.webp" alt="The original NieR:Automata: 2B and 9S facing the Amusement Park Goliath Tank" data-t-alt="alt-nier-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/nier-recreation.webp" alt="The recreation at the same moment" data-t-alt="alt-nier-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-nier">NieR:Automata</h3>
@@ -125,8 +129,8 @@
       </li>
       <li class="game" id="odyssey">
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/odyssey-original.webp" alt="The original Assassin's Creed Odyssey: the eagle Ikaros gliding over a village" data-t-alt="alt-odyssey-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/odyssey-recreation.webp" alt="The recreation at the same moment" data-t-alt="alt-odyssey-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/odyssey-original.webp" alt="The original Assassin's Creed Odyssey: the eagle Ikaros gliding over a village" data-t-alt="alt-odyssey-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/odyssey-recreation.webp" alt="The recreation at the same moment" data-t-alt="alt-odyssey-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas></figure>
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-odyssey">Assassin's Creed Odyssey</h3>
@@ -134,8 +138,8 @@
       </li>
       <li class="game" id="sekiro">
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/sekiro-original.webp" alt="The original Sekiro: Wolf heading out from the Dilapidated Temple" data-t-alt="alt-sekiro-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/sekiro-recreation.webp" alt="The recreation on the same route" data-t-alt="alt-sekiro-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/sekiro-original.webp" alt="The original Sekiro: Wolf heading out from the Dilapidated Temple" data-t-alt="alt-sekiro-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/sekiro-recreation.webp" alt="The recreation on the same route" data-t-alt="alt-sekiro-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-sekiro">Sekiro</h3>
@@ -143,8 +147,8 @@
       </li>
       <li class="game" id="sf6">
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/hero-sf6-original.webp" alt="The original: Ryu throwing a Hadoken at Ken" data-t-alt="alt-sf6-a" width="854" height="480" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/hero-sf6-recreation.webp" alt="The recreation at the same input time" data-t-alt="alt-sf6-b" width="854" height="480" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/hero-sf6-original.webp" alt="The original: Ryu throwing a Hadoken at Ken" data-t-alt="alt-sf6-a" width="854" height="480" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/hero-sf6-recreation.webp" alt="The recreation at the same input time" data-t-alt="alt-sf6-b" width="854" height="480" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-sf6">Street Fighter 6</h3>
@@ -152,16 +156,16 @@
       </li>
       <li class="game" id="cyberpunk" hidden>
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/cyberpunk-original.webp" alt="The original Cyberpunk 2077: a Hometown Deli vending machine" data-t-alt="alt-cyberpunk-a" width="506" height="285" loading="lazy"><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/cyberpunk-recreation.webp" alt="The recreation at the same moment of the same run" data-t-alt="alt-cyberpunk-b" width="506" height="285" loading="lazy"><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/cyberpunk-original.webp" alt="The original Cyberpunk 2077: a Hometown Deli vending machine" data-t-alt="alt-cyberpunk-a" width="506" height="285" loading="lazy"><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/cyberpunk-recreation.webp" alt="The recreation at the same moment of the same run" data-t-alt="alt-cyberpunk-b" width="506" height="285" loading="lazy"><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
         </div>
         <h3 data-t="game-cyberpunk">Cyberpunk 2077</h3>
         <p data-t="cell-cyberpunk">Same inputs for 6 minutes. 192 of 238 review checks pass.</p>
       </li>
       <li class="game" id="celeste-card">
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/hero-celeste-original.webp" alt="The original Celeste, Madeline at the start of Chapter 1" data-t-alt="alt-celeste-a" width="854" height="480" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/hero-celeste-recreation.webp" alt="The recreation of the same screen at the same input time" data-t-alt="alt-celeste-b" width="854" height="480" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/hero-celeste-original.webp" alt="The original Celeste, Madeline at the start of Chapter 1" data-t-alt="alt-celeste-a" width="854" height="480" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/hero-celeste-recreation.webp" alt="The recreation of the same screen at the same input time" data-t-alt="alt-celeste-b" width="854" height="480" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-celeste">Celeste</h3>
@@ -169,12 +173,12 @@
       </li>
       <li class="game" id="pvz">
         <div class="game__media">
-          <figure class="frame frame--top"><img class="frame__still" src="media/figures/pvz-original.webp" alt="The original Plants vs. Zombies: pool level 3-7 as the first zombies reach the defenses" data-t-alt="alt-pvz-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
-          <figure class="frame frame--bottom"><img class="frame__still" src="media/figures/pvz-recreation.webp" alt="An agent playing the recreation of the same level" data-t-alt="alt-pvz-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/pvz-original.webp" alt="The original Plants vs. Zombies: pool level 3-7, a zombie walking up to a Squash" data-t-alt="alt-pvz-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/pvz-recreation.webp" alt="An agent playing the recreation of the same level" data-t-alt="alt-pvz-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-pvz">Plants vs. Zombies</h3>
-        <p data-t="cell-pvz">Pool level 3-7: the original run above, an agent playing the rebuild below. <a href="https://www.youtube.com/watch?v=3WhItByKVFo" target="_blank" rel="noopener">Original video</a></p>
+        <p data-t="cell-pvz">Pool level 3-7: the original run on the left, an agent playing the rebuild on the right. <a href="https://www.youtube.com/watch?v=3WhItByKVFo" target="_blank" rel="noopener">Original video</a></p>
       </li>
     </ul>
   </div>
@@ -182,13 +186,13 @@
 
 <section class="section" id="repo" aria-labelledby="repo-title">
   <div class="wrap">
-    <div class="section__head">
+    <div class="section__head halves">
       <h2 id="repo-title">Repo 2 Game</h2>
       <div class="section__aside">
         <p data-t="repo-pitch">An industrial-grade pipeline that synthesizes variable, verifiable game environments.</p>
       </div>
     </div>
-    <div class="repo">
+    <div class="repo halves">
       <div class="repo__in">
         <h3 data-t="repo-in">Repo in</h3>
         <div class="repo__card">
@@ -225,7 +229,7 @@
 
 <section class="section" id="eval" aria-labelledby="eval-title">
   <div class="wrap">
-    <div class="section__head">
+    <div class="section__head halves">
       <h2 id="eval-title" data-t="eval-title">Eval</h2>
       <div class="section__aside">
         <p id="celeste-eval"></p>
@@ -241,13 +245,9 @@
           <h4 data-t="example-title">Example: the strawberry</h4>
           <p class="tally" id="example-tally"></p>
         </header>
-        <div class="example__grid">
-          <div id="example-player"></div>
-          <div>
-            <ol class="checks" id="example-checks"></ol>
-            <p class="checks__note" id="example-note"></p>
-          </div>
-        </div>
+        <div id="example-player"></div>
+        <div class="checks" id="example-checks"></div>
+        <p class="checks__note" id="example-note"></p>
       </div>
     </article>
   </div>
@@ -256,7 +256,7 @@
 </main>
 
 <footer class="footer">
-  <div class="wrap">
+  <div class="wrap halves">
     <div class="footer__row">
       <p class="footer__contact"><b>Weijia Zhang</b><span data-t="footer-role">Lead / Main Contact</span><a href="mailto:zhangwj.charlie@gmail.com">zhangwj.charlie@gmail.com</a></p>
       <button class="footer__copy" type="button" data-copy-link data-t="Copy link">Copy link</button>
@@ -266,8 +266,8 @@
   </div>
 </footer>
 
-<script src="assets/data.js?v=20261128c"></script>
-<script src="assets/zh.js?v=20261128c"></script>
-<script src="assets/site.js?v=20261128c"></script>
+<script src="assets/data.js?v=20261128i"></script>
+<script src="assets/zh.js?v=20261128i"></script>
+<script src="assets/site.js?v=20261128i"></script>
 </body>
 </html>
