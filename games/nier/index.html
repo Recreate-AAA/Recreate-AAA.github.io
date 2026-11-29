@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- NieR:Automata boss fight, run playable-optimized-20261127 from nier-optimized.zip. Every game file is byte for byte
+     but one: splats.pack (177.6 MB) is stored as splats.pack.1 and splats.pack.2, because GitHub takes no file over
+     100 MB, and this page joins them before the game reads them. Only this page is new. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NieR:Automata</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden } canvas { display: block; cursor: none }
+  #notice { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; color: #d8d2c4; font: 15px Georgia, serif; letter-spacing: 0.02em }
+  #notice small { display: block; margin-top: 12px; color: #8f897c; font-size: 13px; letter-spacing: 0.02em }
+  #notice button { justify-self: center; margin-top: 18px; padding: 10px 18px; border: 0; cursor: pointer; background: #d8d2c4; color: #000; font: 13px Georgia, serif; letter-spacing: 0.04em }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<script>
+/* splats.js hands the address of splats.pack to a worker (splatpack.js), or fetches it on the page when no worker
+   can be had. Either way, give it the two halves joined into one blob instead. */
+(() => {
+  const PARTS = ["splats.pack.1", "splats.pack.2"];
+  const isPack = (value) => { try { return new URL(value, document.baseURI).pathname.endsWith("/splats.pack"); } catch { return false; } };
+  let joined = null;
+  const pack = () => joined ??= Promise.all(PARTS.map((part) => fetch(new URL(part, document.baseURI)).then((r) => {
+    if (!r.ok) throw new Error(part + ": " + r.status);
+    return r.blob();
+  }))).then((parts) => URL.createObjectURL(new Blob(parts)));
+  const fetchOriginal = window.fetch.bind(window);
+  window.fetch = (input, options) => {
+    const address = typeof input === "string" ? input : input instanceof URL ? input.href : input?.url;
+    return isPack(address) ? pack().then((blob) => fetchOriginal(blob, options)) : fetchOriginal(input, options);
+  };
+  const WorkerOriginal = window.Worker;
+  window.Worker = class extends WorkerOriginal {
+    postMessage(data, ...rest) {
+      if (typeof data !== "string" || !isPack(data)) return super.postMessage(data, ...rest);
+      pack().then((blob) => super.postMessage(blob, ...rest), (error) => this.dispatchEvent(new ErrorEvent("error", { message: String(error) })));
+    }
+  };
+})();
+</script>
+</head>
+<body>
+<div id="notice">Loading the boss fight<small></small><small>Runs best on a discrete graphics card.</small></div>
+<script type="module">
+const notice = document.getElementById("notice");
+const line = notice.querySelector("small");
+let bytes = 0;
+const meter = new PerformanceObserver((list) => {
+  for (const entry of list.getEntries()) bytes += entry.transferSize || entry.encodedBodySize || 0;
+  line.textContent = `${Math.round(bytes / 1e6)} of about 228 MB loaded`;
+});
+/* The game puts its canvas on the page once everything is in. */
+new MutationObserver((changes, watcher) => {
+  if (!document.querySelector("body > canvas, canvas")) return;
+  watcher.disconnect(); meter.disconnect(); notice.remove();
+}).observe(document.body, { childList: true, subtree: true });
+const start = () => {
+  meter.observe({ type: "resource", buffered: true });
+  import("./game/main.js").catch((error) => {
+    notice.firstChild.textContent = "Unable to start. Open this page in a current desktop Chrome or Edge with WebGL 2.";
+    line.textContent = error.message;
+    console.error(error);
+  });
+};
+/* Phones get a choice before the download: the game needs a keyboard and mouse, and a strong graphics card. */
+if (matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches) {
+  notice.firstChild.textContent = "This game needs a keyboard and mouse and a desktop graphics card.";
+  line.textContent = "It downloads about 228 MB.";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Load anyway";
+  button.addEventListener("click", () => { button.remove(); notice.firstChild.textContent = "Loading the boss fight"; line.textContent = ""; start(); });
+  notice.append(button);
+} else start();
+</script>
+</body>
+</html>

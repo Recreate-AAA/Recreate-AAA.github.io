@@ -1,0 +1,52 @@
+{
+ "count": 33351,
+ "scale": 0.993146178353766,
+ "width": 1280,
+ "focal": 1005.7284102811986,
+ "antialiased": false,
+ "turn": [
+  [
+   0.92955386,
+   -0.23848918,
+   -0.28116281
+  ],
+  [
+   -0.24382626,
+   -0.9696804,
+   0.01639137
+  ],
+  [
+   -0.27654723,
+   0.05331821,
+   -0.95952009
+  ]
+ ],
+ "shift": [
+  -0.305164,
+  1.61156,
+  -6.557865
+ ],
+ "bounds": [
+  [
+   -279.8641662597656,
+   -150.0615997314453,
+   -381.855224609375
+  ],
+  [
+   84.32257080078125,
+   144.4024200439453,
+   17.243982315063477
+  ]
+ ],
+ "derived_from": "place/splats.bin",
+ "selection": {
+  "rule": "opening-eye sector az -36..33 deg (opacity feathered over the outer 6-11 deg), el 0.9..24 deg, range >= 700 m; removed streaks (elongation > 6 and sigma > 0.9 deg), sigma > 2.6 deg, alpha < 14/255, dark translucent smears",
+  "source": 44628,
+  "sector": 39426,
+  "streak": 2048,
+  "huge": 105,
+  "faint": 3749,
+  "dark": 173,
+  "kept": 33351
+ }
+}

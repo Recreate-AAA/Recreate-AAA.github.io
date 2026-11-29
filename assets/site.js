@@ -135,7 +135,7 @@
       alt: [["A shooter behind a car, aiming at a police truck"], ["The recreation at the same moment"]],
     },
     nier: {
-      src: "media/nier/demo.mp4",
+      src: "media/nier/demo.mp4", link: "games/nier/",
       stills: ["media/figures/nier-original.webp", "media/figures/nier-recreation.webp"],
       alt: [["The original NieR:Automata: 2B and 9S facing the Amusement Park Goliath Tank", "alt-nier-a"], ["The recreation at the same moment", "alt-nier-b"]],
     },
@@ -143,6 +143,11 @@
       src: "media/odyssey/demo.mp4", tags: false,
       stills: ["media/figures/odyssey-original.webp", "media/figures/odyssey-recreation.webp"],
       alt: [["The original Assassin's Creed Odyssey: the eagle Ikaros gliding over a village", "alt-odyssey-a"], ["The recreation at the same moment", "alt-odyssey-b"]],
+    },
+    wukong: {
+      src: "media/wukong/demo.mp4", link: "games/wukong/",
+      stills: ["media/figures/wukong-original.webp", "media/figures/wukong-recreation.webp"],
+      alt: [["The original Black Myth: Wukong: the Destined One's golden clones swarming Kang-Jin Loong on the ice", "alt-wukong-a"], ["The recreation at the same point in the fight", "alt-wukong-b"]],
     },
     sekiro: {
       src: "media/sekiro/demo.mp4",
@@ -602,7 +607,7 @@
     onLanguage.push(label);
     $(".game__media", root).append(button);
   };
-  for (const [card, id] of [["elden", "elden"], ["gta", "gta"], ["nier", "nier"], ["odyssey", "odyssey"], ["sekiro", "sekiro"], ["sf6", "sf6"], ["celeste-card", "celeste"], ["pvz", "pvz"]]) {
+  for (const [card, id] of [["elden", "elden"], ["gta", "gta"], ["nier", "nier"], ["odyssey", "odyssey"], ["wukong", "wukong"], ["sekiro", "sekiro"], ["sf6", "sf6"], ["celeste-card", "celeste"], ["pvz", "pvz"]]) {
     opensInHero($(`#${card}`), id);
   }
   startReel($("#elden"), [{ src: "media/elden/demo.mp4" }]);
@@ -610,6 +615,7 @@
   startReel($("#celeste-card"), [celesteClip("ckpt0-wavedash")]);
   startReel($("#sf6"), [sf6Clip("04"), sf6Clip("01")]);
   startReel($("#odyssey"), [{ src: "media/odyssey/demo.mp4" }]);
+  startReel($("#wukong"), [{ src: "media/wukong/demo.mp4" }]);
   startReel($("#nier"), [{ src: "media/nier/demo.mp4" }]);
   startReel($("#sekiro"), [{ src: "media/sekiro/demo.mp4" }]);
   startReel($("#pvz"), [{ src: "media/pvz/demo.mp4" }]);

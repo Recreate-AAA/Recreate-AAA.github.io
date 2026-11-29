@@ -1,0 +1,216 @@
+{
+  "version": 4,
+  "scope": "EXPLICIT artistic uppercloth gold palette transfer; not recoveredalbedo/BRDF",
+  "asset": "/Users/j.c./Documents/gamedev-bench-builder/runs/wukong-kangjinlong-boss/20261118T011323Z-acpx-pi/candidate/verification/high-fidelity-20261124/retained-staff-glare-review-v36/packaging-v1/runtime/assets/tripo/hero3/rig.web.glb",
+  "assetSHA256": "2852d6af0afbdd307491f3f96e3a50b2661bd4c8019718de127139526ceabfd6",
+  "materialName": "tripo_material_30bbf0dd-8697-4f39-a49d-83b81632abc6",
+  "vertexCount": 104592,
+  "indexCount": 562404,
+  "maskSHA256": "c189645fb51d53063a3ff73243e9ad03a84af70c4cac015d3d2ee866fccdb9b4",
+  "nonzeroVertices": 24858,
+  "strongVertices": 18835,
+  "protectedBoneVerticesNonzero": 0,
+  "allowedBones": [
+    "LeftArm",
+    "LeftShoulder",
+    "RightArm",
+    "RightShoulder",
+    "Spine",
+    "Spine1",
+    "Spine2"
+  ],
+  "protectedBones": [
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "LeftToe_End",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase",
+    "RightToe_End",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandIndex4",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHandMiddle4",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandPinky4",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandRing4",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandThumb4",
+    "Neck",
+    "Head",
+    "HeadTop_End",
+    "RightForeArm",
+    "RightHand",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandIndex4",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHandMiddle4",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandPinky4",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandRing4",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandThumb4"
+  ],
+  "sourceClothSamples": [
+    {
+      "PTS": 0,
+      "box": [
+        645,
+        449,
+        655,
+        466
+      ],
+      "samples": 129,
+      "medianLinearRGB": [
+        0.12213877222960187,
+        0.08865558628577294,
+        0.04970656598412723
+      ],
+      "medianSRGB": [
+        0.3843137254901961,
+        0.32941176470588235,
+        0.24705882352941178
+      ]
+    },
+    {
+      "PTS": 14,
+      "box": [
+        751,
+        410,
+        770,
+        444
+      ],
+      "samples": 638,
+      "medianLinearRGB": [
+        0.22696587351009836,
+        0.12878707856300586,
+        0.042311410620809675
+      ],
+      "medianSRGB": [
+        0.5137254901960784,
+        0.3941176470588235,
+        0.22745098039215686
+      ]
+    },
+    {
+      "PTS": 17.5,
+      "box": [
+        606,
+        538,
+        617,
+        556
+      ],
+      "samples": 198,
+      "medianLinearRGB": [
+        0.3467040563550296,
+        0.22137707852303884,
+        0.05780543019106723
+      ],
+      "medianSRGB": [
+        0.6235294117647059,
+        0.5078431372549019,
+        0.26666666666666666
+      ]
+    }
+  ],
+  "grayControl": {
+    "path": "/Users/j.c./Documents/gamedev-bench-builder/runs/wukong-kangjinlong-boss/20261118T011323Z-acpx-pi/candidate/verification/high-fidelity-20261124/hero-upper-fabric-cause-v1/actual14/upper-02-gray-lit.png",
+    "SHA256": "2096545c8094fc364076727eb743422da18263100aa55a0841a219cb828e0b7e",
+    "samePose14ROI": [
+      622,
+      493,
+      651,
+      523
+    ],
+    "inputGrayLinear": 0.6,
+    "displayLinearMedianRGB": [
+      0.19806931955994886,
+      0.2195261997292692,
+      0.25415209433082675
+    ]
+  },
+  "sourceEqualViewMedianLinearRGB": [
+    0.22696587351009836,
+    0.12878707856300586,
+    0.04970656598412723
+  ],
+  "uncappedConditionalPalette": [
+    0.6875346692188847,
+    0.35199555785641784,
+    0.11734681812873386
+  ],
+  "paletteLinearRGB": [
+    0.65,
+    0.33277901878986027,
+    0.11094048809252677
+  ],
+  "paletteMaximumReflectance": 0.65,
+  "originalWarmClothAreaWeightedMedianLuma": 0.03235762006898568,
+  "originalSelectedAreaMetresSquared": 0.04324695769826073,
+  "contrastExponent": 0.7,
+  "artisticBlend": 0.5,
+  "detailRatioBounds": [
+    0.125,
+    8
+  ],
+  "limits": [
+    "SourceRGBis displayradiance under differentpose/light, not directalbedo; graycontrolgives a conditional artistic startingpalette only.",
+    "UniformmaxRGB.65 and halfblend are one conservative authoringchoice, not recoveredparameters or a sweep.",
+    "Existingtexturecontrast is retained/compressed; no sourceembroiderybitmap or newpattern is copied.",
+    "Static bone/rest/material mask protects head/hair/hands/forearms/legs and allproceduralmaterials; native mask review still required."
+  ],
+  "originalGeometryHashes": {
+    "JOINTS_0": "ac292d1fb7f950acd5033527b342031c19392fc06ebd2e76822049430a6c2f1e",
+    "POSITION": "49884f8e9b62138b8d571c31c30906251a04771ed793da46e022a2b74efb7f03",
+    "NORMAL": "07de37a93edd63ea6f4b61fbe958fab971ec3b277fb74817f7f85fed5817c7de",
+    "TEXCOORD_0": "42f32891e5349685b77651414b7783a030944174a50793bf19105e2a5ab36628",
+    "WEIGHTS_0": "cd89c5b09c5181f3e41e6a848163a09c2e018cb2bb6a5f116e22faf84c48c204"
+  },
+  "revisedFieldBasis": "Torso+Shoulder/UpperArm ownership, measured garmentheight, SAMEoliveclass/forearm-hand-head-leg protection and SAMEV3materialmethod.",
+  "contrastNormalizerInheritedExactV1": true,
+  "failedV1": "/Users/j.c./Documents/gamedev-bench-builder/runs/wukong-kangjinlong-boss/20261118T011323Z-acpx-pi/candidate/verification/high-fidelity-20261124/hero-upper-gold-transfer-v1/FINAL_HANDOFF.json",
+  "currentFieldAreaWeightedMedianLuma": 0.198756085804403,
+  "contrastNormalizerScope": "Refreshedonce forFINALV4fullfield with same area\u00d7shaderweight method asV3; not a view or gain fit.",
+  "metalnessPolicy": "Dielectric only on exactsame finalfield; separate diagnosticuniform. Texture/roughness/normal unchanged.",
+  "capPolicy": "One peak-preserving vector scale at.95; palettechroma preserved, no independentchannelclipping.",
+  "measuredShoulderHeight": {
+    "nativeSelection": "oliveUVclass>.5, Shoulder/UpperArmweight>.6, protectedweight<.1",
+    "vertices": 12972,
+    "normalizedYp90p99": [
+      0.8134495071260719,
+      0.8486739707632679
+    ],
+    "nativeYp90p99": [
+      1.5048813691588014,
+      1.5700466277274308
+    ],
+    "policy": "One measured90\u219299percentile smoothedge at actualuppergarment extent; no height/grid search."
+  }
+}

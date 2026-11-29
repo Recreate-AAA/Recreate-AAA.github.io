@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- The V41 game from wukong-kangjinlong-v41-game-and-comparison-40s.zip, trimmed to the 85 files it loads
+     plus the three.js license notes. Game files are byte for byte; only this page is new
+     (hosting shim, download meter, phone notice). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Myth: Wukong — Kang-Jin Loong (Mirrormere)</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: fixed; inset: 0; background: #000; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #cfd6dc; font: 14px Georgia, serif; letter-spacing: 0.2em; }
+  #notice { position: fixed; left: 0; right: 0; top: calc(50% + 28px); padding: 0 24px; text-align: center; color: #8d969e; font: 13px Georgia, serif; letter-spacing: 0.04em; }
+  #notice button { display: block; margin: 18px auto 0; padding: 10px 18px; border: 0; cursor: pointer; background: #cfd6dc; color: #000; font: 13px Georgia, serif; letter-spacing: 0.08em; }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+<script>
+/* world.js asks for a few files from the site root (/assets/...), which only works when the game is
+   served at the root, as its own play.py does. Here it lives in a subfolder, so fetch those from this folder. */
+(() => {
+  const here = new URL("./", document.baseURI);
+  const local = (value) => {
+    let url;
+    try { url = new URL(value, document.baseURI); } catch { return null; }
+    if (url.origin !== location.origin || !url.pathname.startsWith("/assets/") || url.pathname.startsWith(here.pathname)) return null;
+    return new URL("." + url.pathname + url.search, here).href;
+  };
+  const fetchOriginal = window.fetch.bind(window);
+  window.fetch = (input, options) => {
+    const href = local(typeof input === "string" ? input : input instanceof URL ? input.href : input?.url);
+    return href ? fetchOriginal(href, options) : fetchOriginal(input, options);
+  };
+  const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+  Object.defineProperty(HTMLImageElement.prototype, "src", { ...src, set(value) { src.set.call(this, local(String(value)) ?? value); } });
+})();
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="loading">…</div>
+<div id="notice"></div>
+<script type="module">
+const notice = document.getElementById("notice");
+let bytes = 0;
+const meter = new PerformanceObserver((list) => {
+  for (const entry of list.getEntries()) bytes += entry.transferSize || entry.encodedBodySize || 0;
+  if (document.getElementById("loading")?.textContent === "…") notice.textContent = `${Math.round(bytes / 1e6)} MB loaded`;
+});
+/* main.js removes #loading once everything is in; take the meter away with it. */
+const done = setInterval(() => {
+  if (document.getElementById("loading")) return;
+  clearInterval(done); meter.disconnect(); notice.remove();
+}, 300);
+const start = () => {
+  meter.observe({ type: "resource", buffered: true });
+  import("./src/main.js").catch((error) => {
+    notice.textContent = "Unable to start. Open this page in a current desktop Chrome or Edge with WebGL 2. " + error.message;
+    console.error(error);
+  });
+};
+/* Phones get a choice before the download: the game needs a keyboard and mouse, or a gamepad. */
+if (matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches) {
+  notice.textContent = "This game needs a keyboard and mouse, or a gamepad. It downloads about 96 MB.";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Load anyway";
+  button.addEventListener("click", () => { button.remove(); notice.textContent = ""; start(); });
+  notice.append(button);
+} else start();
+</script>
+</body>
+</html>

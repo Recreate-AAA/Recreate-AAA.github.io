@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= whenever an asset changes, so a cached stylesheet or script never meets newer HTML. -->
-<link rel="stylesheet" href="assets/site.css?v=20261128j">
+<link rel="stylesheet" href="assets/site.css?v=20261129a">
 </head>
 <body>
 
@@ -73,6 +73,7 @@
         <li><button type="button" data-game="gta" aria-pressed="false">GTA VI</button></li>
         <li><button type="button" data-game="nier" aria-pressed="false" data-t="game-nier">NieR:Automata</button></li>
         <li><button type="button" data-game="odyssey" aria-pressed="false" data-t="game-odyssey">Assassin's Creed Odyssey</button></li>
+        <li><button type="button" data-game="wukong" aria-pressed="false" data-t="switch-wukong" aria-label="Black Myth: Wukong" data-t-aria="game-wukong">Wukong</button></li>
         <li><button type="button" data-game="sekiro" aria-pressed="false" data-t="game-sekiro">Sekiro</button></li>
         <li><button type="button" data-game="sf6" aria-pressed="false" data-t="game-sf6">Street Fighter 6</button></li>
         <li><button type="button" data-game="celeste" aria-pressed="false" data-t="game-celeste">Celeste</button></li>
@@ -126,6 +127,7 @@
         </div>
         <h3 data-t="game-nier">NieR:Automata</h3>
         <p data-t="cell-nier">2B and 9S against the Amusement Park Goliath Tank.</p>
+        <a class="game__link" href="games/nier/" target="_blank" rel="noopener" aria-label="Play NieR:Automata" data-t-aria="play-nier"><span data-t="play-game">Play it</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </li>
       <li class="game" id="odyssey">
         <div class="game__media">
@@ -135,6 +137,16 @@
         </div>
         <h3 data-t="game-odyssey">Assassin's Creed Odyssey</h3>
         <p data-t="cell-odyssey">Scouting with the eagle Ikaros, then climbing on foot.</p>
+      </li>
+      <li class="game" id="wukong">
+        <div class="game__media">
+          <figure class="frame"><img class="frame__still" src="media/figures/wukong-original.webp" alt="The original Black Myth: Wukong: the Destined One's golden clones swarming Kang-Jin Loong on the ice" data-t-alt="alt-wukong-a" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-original">Original</figcaption></figure>
+          <figure class="frame"><img class="frame__still" src="media/figures/wukong-recreation.webp" alt="The recreation at the same point in the fight" data-t-alt="alt-wukong-b" width="606" height="341" loading="lazy"><canvas aria-hidden="true"></canvas><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
+          <button class="game__play" type="button" aria-label="Play"></button>
+        </div>
+        <h3 data-t="game-wukong">Black Myth: Wukong</h3>
+        <p data-t="cell-wukong">The fight with Kang-Jin Loong on the ice.</p>
+        <a class="game__link" href="games/wukong/" target="_blank" rel="noopener" aria-label="Play Black Myth: Wukong" data-t-aria="play-wukong"><span data-t="play-game">Play it</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </li>
       <li class="game" id="sekiro">
         <div class="game__media">
@@ -266,8 +278,8 @@
   </div>
 </footer>
 
-<script src="assets/data.js?v=20261128j"></script>
-<script src="assets/zh.js?v=20261128j"></script>
-<script src="assets/site.js?v=20261128j"></script>
+<script src="assets/data.js?v=20261129a"></script>
+<script src="assets/zh.js?v=20261129a"></script>
+<script src="assets/site.js?v=20261129a"></script>
 </body>
 </html>
