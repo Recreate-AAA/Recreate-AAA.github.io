@@ -163,8 +163,8 @@
     pvz: {
       src: "media/pvz/demo.mp4",
       stills: ["media/figures/pvz-original.webp", "media/figures/pvz-recreation.webp"],
-      alt: [["The original Plants vs. Zombies: pool level 3-7, a zombie walking up to a Squash", "alt-pvz-a"], ["An agent playing the recreation of the same level", "alt-pvz-b"]],
-      labels: [null, ["Recreation, played by an agent", "label-recreation-agent"]],
+      alt: [["The original Plants vs. Zombies, pool level 3-7: three Sunflowers planted as the first zombie walks in", "alt-pvz-a"], ["The rebuild after the same plantings at the same moments", "alt-pvz-b"]],
+      labels: [null, ["Recreation, same plantings", "label-recreation-plantings"]],
     },
   };
 
