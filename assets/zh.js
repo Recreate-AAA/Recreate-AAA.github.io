@@ -7,7 +7,7 @@ window.SITE_ZH = {
   "Select the link": "请选中链接",
   "Link to this page": "本页链接",
 
-  "hero-statement": "让编程 Agent<br>从视频重建游戏。",
+  "hero-statement": "把任意 3A 游戏视频<br>变成真正的游戏。",
   "label-original": "原版",
   "label-recreation": "复刻版",
   "label-recreation-route": "复刻版，同一路线",
