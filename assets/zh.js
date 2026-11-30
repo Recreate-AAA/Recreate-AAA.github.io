@@ -57,7 +57,7 @@ window.SITE_ZH = {
   "cell-gta": "警车紧追的逃亡枪战。",
   "alt-celeste-a": "原版蔚蓝，玛德琳在第 1 章开头",
   "alt-celeste-b": "同一画面的复刻版，同一输入时刻",
-  "cell-celeste": "第 1 章，2 小时 21 分钟重建完成。<a href=\"#eval\">看评测</a>",
+  "cell-celeste": "第 1 章，2 小时 21 分钟重建完成。",
   "alt-sf6-a": "原版：隆向肯发出波动拳",
   "alt-sf6-b": "复刻版，同一输入时刻",
   "cell-sf6": "同样的按键，同样的波动拳。",
