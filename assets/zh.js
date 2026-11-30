@@ -2,6 +2,10 @@
 window.SITE_ZH = {
   "nav-label": "页面导航",
   "nav-eval": "评测",
+  "nav-workflow": "工作流",
+  "workflow-title": "工作流",
+  "workflow-lead": "原版的视频和录下的手柄输入进去。Agent 搭出游戏，用同样的输入回放，再和原版对比，一轮一轮改，直到通过。",
+  "workflow-alt": "工作流：原版游戏的视频和输入、视频 agent、agent 搭建、用同样的输入回放、和原版对比，通过后得到可玩的游戏",
   "Copy link": "复制链接",
   "Copied": "已复制",
   "Select the link": "请选中链接",
