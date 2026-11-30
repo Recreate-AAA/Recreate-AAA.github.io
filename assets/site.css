@@ -203,7 +203,7 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-decoration-t
    narrower than that, every card drops it under the title, so the captions keep one shape. */
 .game p { flex: 1 1 250px; min-width: 0; color: var(--muted); font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 @container (max-width: 463px) { .game p { flex-basis: 100%; } }
-.game__link { display: inline-flex; align-items: center; flex: none; gap: 5px; font-size: 15px; font-weight: 500; }
+.game__link { display: inline-flex; align-items: center; flex: none; gap: 5px; margin-left: auto; /* right-aligned on the name's line */ font-size: 15px; font-weight: 500; }
 .game__link .ico { transition: translate .2s var(--ease); }
 .game__link:hover .ico { translate: 3px 0; }
 

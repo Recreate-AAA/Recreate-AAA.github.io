@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= whenever an asset changes, so a cached stylesheet or script never meets newer HTML. -->
-<link rel="stylesheet" href="assets/site.css?v=20261130c">
+<link rel="stylesheet" href="assets/site.css?v=20261130d">
 </head>
 <body>
 
@@ -109,7 +109,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-elden">Elden Ring</h3>
-        <p data-t="cell-elden">Radahn, the DLC's final boss.</p>
         <a class="game__link" href="games/elden/" target="_blank" rel="noopener" aria-label="Play Elden Ring" data-t-aria="play-elden"><span data-t="play-game">Play it</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </li>
       <li class="game" id="gta">
@@ -119,7 +118,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3>GTA VI</h3>
-        <p data-t="cell-gta">A getaway shootout, police on its tail.</p>
       </li>
       <li class="game" id="nier">
         <div class="game__media">
@@ -128,7 +126,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-nier">NieR:Automata</h3>
-        <p data-t="cell-nier">2B and 9S against the Amusement Park Goliath Tank.</p>
         <a class="game__link" href="games/nier/" target="_blank" rel="noopener" aria-label="Play NieR:Automata" data-t-aria="play-nier"><span data-t="play-game">Play it</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </li>
       <li class="game" id="odyssey">
@@ -138,7 +135,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-odyssey">Assassin's Creed Odyssey</h3>
-        <p data-t="cell-odyssey">Scouting with the eagle Ikaros, then climbing on foot.</p>
       </li>
       <li class="game" id="wukong">
         <div class="game__media">
@@ -147,7 +143,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-wukong">Black Myth: Wukong</h3>
-        <p data-t="cell-wukong">The fight with Kang-Jin Loong on the ice.</p>
         <a class="game__link" href="games/wukong/" target="_blank" rel="noopener" aria-label="Play Black Myth: Wukong" data-t-aria="play-wukong"><span data-t="play-game">Play it</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </li>
       <li class="game" id="sekiro">
@@ -157,7 +152,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-sekiro">Sekiro</h3>
-        <p data-t="cell-sekiro">From the Dilapidated Temple out to the Ashina Outskirts.</p>
       </li>
       <li class="game" id="sf6">
         <div class="game__media">
@@ -166,7 +160,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-sf6">Street Fighter 6</h3>
-        <p data-t="cell-sf6">Same keys, same Hadoken.</p>
       </li>
       <li class="game" id="cyberpunk" hidden>
         <div class="game__media">
@@ -174,7 +167,6 @@
           <figure class="frame"><img class="frame__still" src="media/figures/cyberpunk-recreation.webp" alt="The recreation at the same moment of the same run" data-t-alt="alt-cyberpunk-b" width="506" height="285" loading="lazy"><figcaption class="tag tag--sm" data-t="label-recreation">Recreation</figcaption></figure>
         </div>
         <h3 data-t="game-cyberpunk">Cyberpunk 2077</h3>
-        <p data-t="cell-cyberpunk">Same inputs for 6 minutes. 192 of 238 review checks pass.</p>
       </li>
       <li class="game" id="celeste-card">
         <div class="game__media">
@@ -183,7 +175,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-celeste">Celeste</h3>
-        <p data-t="cell-celeste">Chapter 1, rebuilt in 2 h 21 min.</p>
       </li>
       <li class="game" id="pvz">
         <div class="game__media">
@@ -192,7 +183,6 @@
           <button class="game__play" type="button" aria-label="Play"></button>
         </div>
         <h3 data-t="game-pvz">Plants vs. Zombies</h3>
-        <p data-t="cell-pvz">Pool level 3-7: the same plantings at the same moments. At 0:30 the rebuild's Squash is still recharging. <a href="https://www.youtube.com/watch?v=3WhItByKVFo" target="_blank" rel="noopener">Original video</a></p>
       </li>
     </ul>
   </div>
@@ -202,9 +192,6 @@
   <div class="wrap">
     <div class="section__head halves">
       <h2 id="workflow-title" data-t="workflow-title">Workflow</h2>
-      <div class="section__aside">
-        <p data-t="workflow-lead">The original's video and its recorded inputs go in. The agent builds the game, replays it with the same inputs and compares it with the original, round after round, until it passes.</p>
-      </div>
     </div>
     <figure class="frame workflow">
       <video src="media/workflow/workflow.mp4" poster="media/workflow/workflow-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="The workflow: the original game's video and inputs, the video agent, the agent build, replay with the same inputs, compare against the original, and the game artifact once it passes" data-t-aria="workflow-alt"></video>
@@ -286,9 +273,6 @@
   <div class="wrap">
     <div class="section__head halves">
       <h2 id="cite-title" data-t="cite-title">Citation</h2>
-      <div class="section__aside">
-        <p data-t="cite-lead">If RecreateAAA helps your work, please cite it.</p>
-      </div>
     </div>
     <div class="cite">
       <button class="footer__copy cite__copy" type="button" data-copy-cite data-t="Copy BibTeX">Copy BibTeX</button>
