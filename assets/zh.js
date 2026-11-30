@@ -96,7 +96,7 @@ window.SITE_ZH = {
 
   "eval-title": "评测",
   "{checks} judge checks across {recordings} same-key recordings.": "{recordings} 段同按键录像，共 {checks} 项 Judge 检查。",
-  "celeste-band": "来自 Video 2 Game · 第 1 章，2 小时 21 分钟",
+  "celeste-band": "来自 Recording 2 Game · 第 1 章，2 小时 21 分钟",
   "example-title": "例子：抓草莓",
   "{pass} of {total} outcome checks pass": "{total} 项结果检查，{pass} 项通过",
   "{pass} of all {total} checks pass": "全部 {total} 项检查，{pass} 项通过",

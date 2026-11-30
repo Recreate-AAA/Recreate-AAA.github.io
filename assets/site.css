@@ -177,7 +177,7 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-decoration-t
 .steps li { display: flex; align-items: center; }
 .steps li + li::before { content: ""; width: 18px; height: 1px; margin: 0 10px; background: #b2b6c0; }
 
-/* Video 2 Game: every game is the hero in small, its original on the left and its recreation on the right,
+/* Recording 2 Game: every game is the hero in small, its original on the left and its recreation on the right,
    with one caption line under the pair. Two games to a row, so the row keeps the page's axis. */
 .games { row-gap: 44px; }
 /* align-content keeps a short caption at the top of its card when its neighbour in the row has a longer one. */
