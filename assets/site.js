@@ -119,6 +119,23 @@
     });
   }
 
+  /* Copy the BibTeX */
+  for (const button of document.querySelectorAll("[data-copy-cite]")) {
+    button.addEventListener("click", async () => {
+      const text = $("#cite-bib").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = tr("Copied");
+        setTimeout(() => { button.textContent = tr("Copy BibTeX"); }, 1800);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents($("#cite-bib"));
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+      }
+    });
+  }
+
   /* The hero: one side-by-side clip drawn onto two frames, so original and recreation can never drift apart.
      Every game on the page can be watched here, in the order the cards run. A game whose two sides are not the
      same inputs says so on its recreation label, and one whose clip carries its own labels shows none. */

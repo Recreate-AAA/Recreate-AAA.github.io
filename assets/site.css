@@ -304,6 +304,10 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-decoration-t
 .time-link:hover { color: var(--blue-deep); }
 
 /* Footer: who to write to in the left half, the notes in the right. */
+/* Citation: the BibTeX in a quiet card, with a copy button over its corner. */
+.cite { position: relative; }
+.cite__bib { margin: 0; padding: 22px 24px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: 400 13.5px/1.6 var(--mono); white-space: pre; }
+.cite__copy { position: absolute; top: 12px; right: 12px; }
 .footer { margin-top: 140px; padding: 36px 0 56px; border-top: 1px solid var(--line); }
 .footer .halves { row-gap: 12px; }
 .footer__row { display: flex; flex-wrap: wrap; align-items: center; align-self: start; gap: 12px 24px; grid-row: 1 / span 2; }

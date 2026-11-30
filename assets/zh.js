@@ -9,6 +9,9 @@ window.SITE_ZH = {
   "workflow-alt": "工作流：原版游戏的视频和输入、视频 agent、agent 搭建、用同样的输入回放、和原版对比，通过后得到可玩的游戏",
   "Copy link": "复制链接",
   "Copied": "已复制",
+  "Copy BibTeX": "复制 BibTeX",
+  "cite-title": "引用",
+  "cite-lead": "如果 RecreateAAA 对你的工作有帮助，请引用：",
   "Select the link": "请选中链接",
   "Link to this page": "本页链接",
 
