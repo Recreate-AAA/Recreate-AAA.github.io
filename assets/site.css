@@ -304,6 +304,9 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-decoration-t
 .time-link:hover { color: var(--blue-deep); }
 
 /* Footer: who to write to in the left half, the notes in the right. */
+.cite__authors { max-width: 90ch; margin: 0 0 16px; color: var(--ink); font-size: 15.5px; line-height: 1.6; }
+.cite__authors sup { margin-left: 1px; color: var(--blue); font-weight: 600; }
+.cite__note { margin-left: 14px; color: var(--muted); font-size: 14px; white-space: nowrap; }
 /* Citation: the BibTeX in a quiet card, with a copy button over its corner. */
 .cite { position: relative; }
 .cite__bib { margin: 0; padding: 22px 24px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: 400 13.5px/1.6 var(--mono); white-space: pre; }

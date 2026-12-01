@@ -11,6 +11,7 @@ window.SITE_ZH = {
   "Copied": "已复制",
   "Copy BibTeX": "复制 BibTeX",
   "cite-title": "引用",
+  "co-lead": "共同负责人",
   "cite-lead": "如果 RecreateAAA 对你的工作有帮助，请引用：",
   "Select the link": "请选中链接",
   "Link to this page": "本页链接",
