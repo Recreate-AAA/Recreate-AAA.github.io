@@ -22,7 +22,7 @@ window.SITE_ZH = {
   "aff-8": "佐治亚理工学院",
   "aff-9": "新加坡国立大学",
   "aff-10": "南洋理工大学",
-  "cite-lead": "如果 RecreateAAA 对你的工作有帮助，请引用：",
+  "cite-lead": "如果 Recreate-AAA 对你的工作有帮助，请引用：",
   "Select the link": "请选中链接",
   "Link to this page": "本页链接",
 
@@ -172,7 +172,7 @@ window.SITE_ZH = {
   "Motion": "动作",
 
   "footer-role": "负责人 / 主要联系人",
-  "footer": "RecreateAAA 是非商业的研究项目。所有数据集都来自开源数据集或网络视频。所有游戏和画面归各自所有者所有。",
+  "footer": "Recreate-AAA 是非商业的研究项目。所有数据集都来自开源数据集或网络视频。所有游戏和画面归各自所有者所有。",
   "footer-open": "只开源智能体工作流 / 技能。我们不开源、也不主张任何人的游戏 IP。",
   "footer-made": "没有任何反编译。没有使用任何原版游戏文件、源代码或提取的资源。智能体只通过观察视频画面，从零编写 Three.js。",
   "footer-rights": "权利方如需移除任何内容，请联系 <a href=\"mailto:zhangwj.charlie@gmail.com\">zhangwj.charlie@gmail.com</a>。",
