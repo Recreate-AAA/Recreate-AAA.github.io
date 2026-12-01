@@ -27,6 +27,7 @@ window.SITE_ZH = {
   "Link to this page": "本页链接",
 
   "hero-statement": "把任意 3A 游戏视频<br>变成真正的游戏。",
+  "hero-news": "X 上的发布推文",
   "label-original": "原版",
   "label-recreation": "复刻版",
   "label-recreation-route": "复刻版，同一路线",

@@ -100,6 +100,12 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-decoration-t
 /* Hero: the name, the claim, then the replay at full width. */
 .hero { padding-top: 104px; }
 .hero__title { display: flex; align-items: center; gap: .32em; font-size: clamp(25px, 2.13vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -.014em; }
+/* The announcement on X: on the title's line, at the right. On phones it sits under the statement. */
+.hero__head { position: relative; }
+.hero__news { position: absolute; right: 0; top: 0; height: calc(1.15 * clamp(25px, 2.13vw, 34px)); display: flex; align-items: center; gap: 8px; padding: 0 14px 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.hero__news:hover { background: var(--chip); color: var(--ink); text-decoration: none; }
+.hero__news .ico { width: 15px; height: 15px; flex: none; }
+.hero__news .ico--x { width: 13px; height: 13px; }
 .hero__statement { margin-top: 8px; font-size: clamp(40px, 4.73vw, 76px); font-weight: 700; line-height: .94; letter-spacing: -.03em; text-wrap: balance; }
 :root[lang="zh-CN"] .hero__statement { line-height: 1.08; letter-spacing: .01em; }
 :root[lang="zh-CN"] .section__head h2, :root[lang="zh-CN"] .hero__title { letter-spacing: 0; }
@@ -345,6 +351,7 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-decoration-t
   .nav__brand { display: none; }
   .nav__links { gap: clamp(14px, 5vw, 24px); margin-right: auto; }
   .hero { padding-top: 78px; }
+  .hero__news { position: static; display: inline-flex; height: 36px; margin-top: 18px; }
   .compare { grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; margin-top: 26px; }
   .compare .frame { aspect-ratio: 16 / 9; }
   .tag { font-size: 13px; padding: 3px 8px; }
