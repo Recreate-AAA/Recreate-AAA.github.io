@@ -20,6 +20,7 @@ window.SITE_ZH = {
   "aff-6": "新加坡国立大学",
   "aff-7": "密歇根大学",
   "aff-8": "普林斯顿大学",
+  "aff-9": "佐治亚理工学院",
   "cite-lead": "如果 RecreateAAA 对你的工作有帮助，请引用：",
   "Select the link": "请选中链接",
   "Link to this page": "本页链接",
