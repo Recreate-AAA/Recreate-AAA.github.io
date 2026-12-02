@@ -132,6 +132,9 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-decoration-t
   font-size: 14px; cursor: pointer; transition: background-color .15s;
 }
 .bar__play:hover { background: var(--chip-hover); }
+/* The promo film fills the player alone, at its own 16:9. */
+.compare.is-single { grid-template-columns: minmax(0, 1fr); aspect-ratio: 16 / 9; }
+.compare.is-single .frame + .frame { display: none; }
 .bar__clock { flex: none; min-width: 78px; color: var(--faint); font-size: 13.9px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* The names scroll sideways where a window is too narrow for all eight, and the fade at the end says there are more.
    The padding and the negative margin leave room for a focus ring inside the scroller without moving the row. */

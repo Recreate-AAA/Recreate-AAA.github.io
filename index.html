@@ -20,12 +20,14 @@
 <meta name="twitter:image" content="https://recreate-aaa.github.io/media/figures/og-recreate-aaa.jpg">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= whenever an asset changes, so a cached stylesheet or script never meets newer HTML. -->
-<link rel="stylesheet" href="assets/site.css?v=20261202a">
+<link rel="stylesheet" href="assets/site.css?v=20261202f">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a1 1 0 0 0 1.52.85l12.2-7.5a1 1 0 0 0 0-1.7L8.52 3.65A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4h3.75v16H6.5zM13.75 4h3.75v16h-3.75z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -59,7 +61,7 @@
 
     <div class="compare" id="hero-compare">
       <figure class="frame">
-        <img class="frame__still" src="media/figures/hero-elden-original.webp" alt="The original Elden Ring: Radahn above the arena among floating purple rocks" width="990" height="552">
+        <img class="frame__still" src="media/promo/promo-poster.webp" alt="The Recreate-AAA promo film" width="1280" height="720">
         <canvas aria-hidden="true"></canvas>
         <figcaption class="tag" data-t="label-original">Original</figcaption>
       </figure>
@@ -71,10 +73,12 @@
     </div>
     <div class="bar">
       <button class="bar__play" id="hero-play" type="button" aria-label="Play"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button class="bar__play bar__sound" id="hero-sound" type="button" aria-label="Turn the sound on" hidden><svg class="ico" aria-hidden="true"><use href="#i-muted"/></svg></button>
       <span class="bar__clock" id="hero-clock">0:04 / 0:17</span>
       <input class="scrub" id="hero-seek" type="range" min="0" max="16.57" step="0.01" value="4" aria-label="Seek through the clip" data-t-aria="seek-clip">
       <ul class="switch" role="group" aria-label="Choose a game" data-t-aria="switch-label">
-        <li><button type="button" data-game="elden" aria-pressed="true" data-t="game-elden">Elden Ring</button></li>
+        <li><button type="button" data-game="film" aria-pressed="true" data-t="game-film">Promo film</button></li>
+        <li><button type="button" data-game="elden" aria-pressed="false" data-t="game-elden">Elden Ring</button></li>
         <li><button type="button" data-game="gta" aria-pressed="false">GTA VI</button></li>
         <li><button type="button" data-game="nier" aria-pressed="false" data-t="game-nier">NieR:Automata</button></li>
         <li><button type="button" data-game="odyssey" aria-pressed="false" data-t="game-odyssey">Assassin's Creed Odyssey</button></li>
@@ -311,7 +315,7 @@
 </footer>
 
 <script src="assets/data.js?v=20261129a"></script>
-<script src="assets/zh.js?v=20261202y"></script>
-<script src="assets/site.js?v=20261130a"></script>
+<script src="assets/zh.js?v=20261202z"></script>
+<script src="assets/site.js?v=20261202a"></script>
 </body>
 </html>

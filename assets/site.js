@@ -141,6 +141,11 @@
      same inputs says so on its recreation label, and one whose clip carries its own labels shows none. */
   const LABELS = [["Original", "label-original"], ["Recreation", "label-recreation"]];
   const HERO = {
+    film: {
+      src: "media/promo/promo.mp4", single: true, sound: true, tags: false,
+      stills: ["media/promo/promo-poster.webp", "media/promo/promo-poster.webp"],
+      alt: [["The Recreate-AAA promo film", "alt-film"], [""]],
+    },
     elden: {
       src: "media/elden/demo.mp4", start: 4, link: "games/elden/",
       stills: ["media/figures/hero-elden-original.webp", "media/figures/hero-elden-recreation.webp"],
@@ -203,6 +208,8 @@
       this.clockNode = $("#hero-clock");
       this.seekInput = $("#hero-seek");
       this.link = $("#hero-link");
+      this.compare = $("#hero-compare");
+      this.soundButton = $("#hero-sound");
       this.buttons = [...document.querySelectorAll(".switch button[data-game]")];
       this.video = el("video", { muted: "", playsinline: "", loop: "", preload: "auto", class: "media-source", "aria-hidden": "true", tabindex: "-1" });
       this.video.muted = true;
@@ -212,6 +219,7 @@
       this.pendingStart = null;
 
       this.playButton.addEventListener("click", () => (this.video.paused ? this.play() : this.pause()));
+      this.soundButton.addEventListener("click", () => { this.video.muted = !this.video.muted; this.showState(); });
       this.video.addEventListener("play", () => { this.showState(); this.loop(); });
       this.video.addEventListener("pause", () => this.showState());
       this.video.addEventListener("loadedmetadata", () => {
@@ -252,6 +260,9 @@
         this.switcher.scrollLeft = Math.max(0, item.offsetLeft - 28);
       }
       this.stills.forEach((still, index) => { still.src = game.stills[index]; });
+      this.compare.classList.toggle("is-single", !!game.single);
+      this.soundButton.hidden = !game.sound;
+      this.video.muted = true; // every clip starts silent; the film's sound is one click away
       this.canvases.forEach((canvas) => canvas.classList.remove("is-live"));
       this.link.hidden = !game.link;
       if (game.link) this.link.href = game.link;
@@ -276,9 +287,10 @@
     draw() {
       const { video } = this;
       if (video.readyState < 2 || !video.videoWidth) return;
-      const width = video.videoWidth / 2;
+      const single = HERO[this.id]?.single;
+      const width = single ? video.videoWidth : video.videoWidth / 2;
       const height = video.videoHeight;
-      this.canvases.forEach((canvas, side) => {
+      (single ? this.canvases.slice(0, 1) : this.canvases).forEach((canvas, side) => {
         if (canvas.width !== Math.round(width) || canvas.height !== height) { canvas.width = width; canvas.height = height; }
         this.contexts[side].drawImage(video, side * width, 0, width, height, 0, 0, width, height);
         canvas.classList.add("is-live");
@@ -314,6 +326,9 @@
       const paused = this.video.paused;
       this.playButton.replaceChildren(icon(paused ? "play" : "pause"));
       this.playButton.setAttribute("aria-label", tr(paused ? "Play" : "Pause"));
+      const muted = this.video.muted;
+      this.soundButton.replaceChildren(icon(muted ? "muted" : "sound"));
+      this.soundButton.setAttribute("aria-label", tr(muted ? "Turn the sound on" : "Turn the sound off"));
     }
 
     play() {
@@ -329,7 +344,7 @@
   }
 
   const hero = new HeroPlayer();
-  hero.select("elden");
+  hero.select("film");
 
   /* Compare player for the eval example */
   class ComparePlayer {
