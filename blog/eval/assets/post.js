@@ -1,5 +1,5 @@
 /* AAA Game Recreation Bench post. Reads window.POST_DATA (assets/data.js, written by build_data.py) to draw the
-   leaderboard, the verdict timeline and the question list of Figure 2, the pass-rate bars and the evidence figure. Switches between
+   leaderboard, the verdict timeline and the question list of Figure 3, the pass-rate bars and the evidence figure. Switches between
    English and Chinese, and plays each video muted while it is on screen. All prose stays in index.html. */
 (() => {
   "use strict";
@@ -87,7 +87,7 @@
     track.append(fill);
     const value = document.createElement("span");
     value.className = "bar__value";
-    value.textContent = percent(rate);
+    value.textContent = bar.dataset.rateDigits === "1" ? `${(rate * 100).toFixed(1)}%` : percent(rate);
     bar.replaceChildren(label, track, value);
   }
 
@@ -107,21 +107,28 @@
     return node;
   };
   for (const group of $$("[data-part=leaderboard] tbody[data-game]")) {
+    const summary = group.closest("table").dataset.view === "summary";
     for (const line of (DATA.leaderboard || {})[group.dataset.game] || []) {
       const model = cell("th", "", line.model);
       model.scope = "row";
-      const fill = cell("span", "bar__fill");
-      fill.style.width = `${Math.max(0, Math.min(1, line.rate)) * 100}%`;
-      const track = cell("span", "bar__track", fill);
-      track.setAttribute("aria-hidden", "true");
+      const overall = cell("td", summary ? "lb__overall" : "lb__overall lb__pct", percent(line.rate));
+      if (summary) {
+        const fill = cell("span", "bar__fill");
+        fill.style.width = `${Math.max(0, Math.min(1, line.rate)) * 100}%`;
+        const track = cell("span", "bar__track", fill);
+        track.setAttribute("aria-hidden", "true");
+        overall.replaceChildren(cell("div", "lb__meter", track, cell("span", "bar__value", percent(line.rate))));
+      }
       /* The setting's own label only shows on a phone, where its column heading is gone */
       const setting = cell("td", "lb__setting", cell("span", "lb__label", both("Tripo + replay: ", "Tripo + 回放：")),
         both(line.tripoReplay ? "Yes" : "No", line.tripoReplay ? "有" : "无"));
-      group.append(cell("tr", "", model, cell("td", "lb__harness", line.harness), setting,
-        cell("td", "lb__overall", cell("div", "lb__meter", track, cell("span", "bar__value", percent(line.rate)))),
-        cell("td", "lb__pct", percent(line.gameplay)), cell("td", "lb__pct", percent(line.visual)),
-        sourceRate(line.wiki, "lb__wiki", "Wiki", "Wiki 题"),
-        sourceRate(line.nonWiki, "lb__nonwiki", "Non-wiki", "非 Wiki 题")));
+      const row = cell("tr", "", model, cell("td", "lb__harness", line.harness), setting, overall);
+      if (!summary) {
+        row.append(cell("td", "lb__pct", percent(line.gameplay)), cell("td", "lb__pct", percent(line.visual)),
+          sourceRate(line.wiki, "lb__wiki", "Wiki", "Wiki 题"),
+          sourceRate(line.nonWiki, "lb__nonwiki", "Non-wiki", "非 Wiki 题"));
+      }
+      group.append(row);
     }
   }
 
@@ -163,7 +170,7 @@
     if (box.top < 0 || box.bottom > innerHeight) video.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
   };
 
-  /* Figure 2 (data-case is on the block that holds the figure and its list): the verdict timeline and the folded
+  /* Figure 3 (data-case is on the block that holds the figure and its list): the verdict timeline and the folded
      list of every question */
   for (const figure of $$("[data-case]")) {
     const recording = DATA.cases[figure.dataset.case];

@@ -136,7 +136,7 @@ h1 {
 /* Figures */
 .figure { max-width: var(--wide); margin: 48px auto 0; text-align: left; }
 .sec > .figure { margin-bottom: 32px; }
-/* Figure 2 and its question list share one wider block */
+/* Figure 3 and its question list share one wider block */
 .case { max-width: var(--full); margin: 60px auto 0; text-align: left; }
 .case > .figure { max-width: none; margin: 0; }
 .figure > figcaption {
@@ -150,11 +150,349 @@ h1 {
 .figure > figcaption :lang(zh-CN) { line-height: 1.75; }
 .figure figure { margin: 0; }
 
+/* Evaluation pipeline */
+.pipeline {
+  --pipeline-axis: 98px;
+  max-width: var(--full);
+  margin-top: 32px;
+}
+
+/* Reference recording → Build → Replay → candidate recording. */
+.pipeline__flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.7fr) 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.pipeline p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.pipeline h3 {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.pipeline__recording {
+  align-self: stretch;
+  padding: 12px;
+  border: 1px solid #c4d8ec;
+  border-radius: 10px;
+  background: #edf4fb;
+}
+
+.pipeline__recording b {
+  font-weight: 600;
+}
+
+.pipeline__recording--candidate {
+  border-color: #c9ddcd;
+  background: #eef6ef;
+}
+
+.pipeline__frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.pipeline p.pipeline__label {
+  margin: 10px 0 2px;
+  font-size: inherit;
+  color: var(--text);
+}
+
+.pipeline__work {
+  min-width: 0;
+  text-align: center;
+}
+
+.pipeline__headings, .pipeline__captions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.pipeline__headings {
+  align-items: center;
+  height: 42px;
+}
+
+.pipeline__icon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  height: 112px;
+}
+
+.pipeline__icon-row img {
+  justify-self: center;
+  width: 96px;
+  height: 96px;
+  max-width: none;
+}
+
+.pipeline__icon-row .pipeline__replay-icon {
+  width: 112px;
+  height: 112px;
+}
+
+.pipeline__captions {
+  margin-top: 12px;
+}
+
+/* Stop each shaft inside its arrowhead so it cannot protrude past the tip. */
+.pipeline__arrow {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 28px;
+  height: 4px;
+  background: linear-gradient(to right, var(--text-3) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+.pipeline__arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 12px solid var(--text-3);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+.pipeline__flow > .pipeline__arrow {
+  margin-top: calc(var(--pipeline-axis) - 2px);
+}
+
+.pipeline__connections {
+  position: relative;
+  height: 44px;
+  margin: 0 12% 40px;
+  border: 3px solid var(--text-3);
+  border-top: 0;
+}
+
+.pipeline__judge-arrow {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 4px;
+  height: 32px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, var(--text-3) calc(100% - 10px), transparent calc(100% - 10px));
+}
+
+.pipeline__judge-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-top: 12px solid var(--text-3);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+
+/* Rubrics → Judge → Results. Both side items share the same layout. */
+.pipeline__evaluation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(28px, 1fr) 128px minmax(28px, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.pipeline__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 112px;
+}
+
+.pipeline__item > img {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.pipeline__item h3 {
+  margin-bottom: 4px;
+}
+
+.pipeline__evaluation > .pipeline__arrow {
+  margin-top: 54px;
+}
+
+.pipeline__judge {
+  justify-self: center;
+  width: 128px;
+  text-align: center;
+}
+
+.pipeline__judge-icon {
+  position: relative;
+  width: 104px;
+  height: 112px;
+  margin: 0 auto 12px;
+}
+
+/* The circle sits behind the robot; the antenna extends above it. */
+.pipeline__judge-icon::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  border-radius: 50%;
+  background: #d9d2e9;
+}
+
+.pipeline__judge-icon img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 148px;
+  height: 148px;
+  max-width: none;
+}
+
+.pipeline p.pipeline__description {
+  max-width: 40rem;
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 15px;
+}
+
+
+@media (max-width: 1050px) {
+  .pipeline__flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  .pipeline__flow > .pipeline__arrow {
+    width: 40px;
+    justify-self: center;
+    transform: rotate(90deg);
+    margin-block: 8px;
+  }
+
+  .pipeline__recording {
+    width: 100%;
+  }
+
+  .pipeline__connections {
+    height: 36px;
+    max-width: 28rem;
+    margin: 0 auto 12px;
+    border: 0;
+  }
+
+  .pipeline__judge-arrow {
+    top: 0;
+    height: 36px;
+  }
+
+  .pipeline__evaluation {
+    grid-template-columns: minmax(0, 1fr) 28px 104px 28px minmax(0, 1fr);
+    gap: 8px;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  .pipeline__item {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+
+  .pipeline__item > img {
+    width: 112px;
+    height: 112px;
+    max-width: none;
+  }
+
+  .pipeline__item h3 {
+    margin: 12px 0 4px;
+  }
+
+  .pipeline__judge {
+    width: 104px;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .pipeline__icon-row {
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .pipeline__icon-row img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .pipeline__icon-row .pipeline__replay-icon {
+    width: 84px;
+    height: 84px;
+  }
+
+  .pipeline__evaluation {
+    grid-template-columns: minmax(0, 1fr) 28px 88px 28px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .pipeline__judge {
+    width: 88px;
+  }
+
+  .pipeline__judge-icon {
+    width: 88px;
+  }
+
+  .pipeline__judge-icon::before {
+    inset: 12px 0;
+  }
+
+  .pipeline__judge-icon img {
+    width: 128px;
+    height: 128px;
+  }
+
+  .pipeline__item > img {
+    width: 88px;
+  }
+
+  .pipeline__item--results h3 {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+
+  .pipeline__item p {
+    font-size: 12px;
+  }
+
+}
+
 /* The leaderboard: builds grouped by game, the overall pass rate as a bar and a number */
-#tab-1 { max-width: var(--full); overflow-x: auto; }
+#tab-1 { overflow-x: auto; }
+#tab-results { overflow-x: auto; }
 .lb { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; }
 .lb thead th { padding: 0 16px 10px 0; border-bottom: 1px solid var(--text); color: var(--text-3); font-size: 14px; font-weight: 500; text-align: left; white-space: nowrap; }
 .lb thead .lb__overall { width: 20%; }
+.lb--summary thead .lb__overall { width: 30%; }
 .lb thead .lb__pct { width: 5.5rem; padding-right: 0; text-align: right; }
 .lb__game th { padding: 22px 0 8px; border-bottom: 1px solid var(--rule); font-size: 15.5px; font-weight: 600; text-align: left; }
 .lb__game small { margin-left: 8px; color: var(--text-3); font-size: 13.5px; font-weight: 400; white-space: nowrap; }
@@ -171,7 +509,7 @@ h1 {
 .sbs__labels { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 8px; color: var(--text-3); font-size: 14px; }
 .sbs video { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 12px; background: #0b0b0c; }
 
-/* Verdict timeline under Figure 2. JS sets --lane (-1, 0 or 1) to lift or drop a marker that would touch its neighbour. */
+/* Verdict timeline under Figure 3. JS sets --lane (-1, 0 or 1) to lift or drop a marker that would touch its neighbour. */
 .tl { --tl-row: 30px; --tl-step: 7px; display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 12px; margin-top: 16px; }
 .tl__names { display: grid; grid-template-rows: var(--tl-row) var(--tl-row); align-items: center; color: var(--text-3); font-size: 13px; }
 .tl__body { position: relative; }
@@ -326,9 +664,11 @@ h2:lang(zh-CN) { letter-spacing: 0; }
 }
 .evidence__verdict p { margin: 0; color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
 
-/* Pass-rate bars, two figures side by side */
-.figs-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; max-width: var(--wide); margin: 48px auto 0; }
-.figs-2 > .figure { margin: 0; }
+/* Pass-rate bars */
+.heldout-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; max-width: var(--wide); margin: 48px auto 32px; }
+.heldout-comparison > .figure { min-width: 0; margin: 0; }
+.heldout-comparison h3 { margin: 0 0 12px; font-size: inherit; font-weight: 600; }
+.heldout-comparison .bar { grid-template-columns: 5rem minmax(0, 1fr) 4rem; }
 .bars { padding-top: 8px; border-top: 1px solid var(--text); }
 .bar { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr) 3rem; gap: 12px; align-items: center; margin: 0; padding: 7px 0; }
 .bar__label { color: var(--text-2); font-size: 15px; line-height: 1.3; }
@@ -371,7 +711,7 @@ h2:lang(zh-CN) { letter-spacing: 0; }
 .grid-video__labels li:first-child { background: #fff; color: var(--text); }
 
 /* Confusion matrix: the figure shrinks to the table, so its caption starts at the table's left edge */
-#fig-8 { width: fit-content; }
+#fig-6 { width: fit-content; }
 .cm { border-collapse: collapse; font-size: 15.5px; }
 .cm thead th { padding: 0 18px 10px; border-bottom: 1px solid var(--text); color: var(--text-3); font-size: 14px; font-weight: 500; text-align: center; vertical-align: bottom; }
 .cm thead th:first-child { text-align: left; padding-left: 0; }
@@ -399,6 +739,7 @@ h2:lang(zh-CN) { letter-spacing: 0; }
   /* On phones, source pass rates sit below the model, main rates, harness and setting. */
   .lb, .lb thead, .lb tbody { display: block; }
   .lb tr { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 3.75rem); column-gap: 8px; align-items: baseline; }
+  .lb--summary tr { grid-template-columns: minmax(0, 1fr) 8rem; }
   .lb thead tr { border-bottom: 1px solid var(--text); }
   .lb thead th { padding: 0 0 8px; border-bottom: 0; font-size: 12.5px; }
   .lb thead .lb__harness, .lb thead .lb__setting, .lb thead .lb__source { display: none; }
@@ -442,8 +783,8 @@ h2:lang(zh-CN) { letter-spacing: 0; }
   .evidence__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .shot--wiki { grid-column: 1 / -1; grid-row: 1; }
   .shot--wiki img { max-height: 150px; }
-  .figs-2 { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .bar { grid-template-columns: 8.5rem minmax(0, 1fr) 2.8rem; }
+  .heldout-comparison { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .grid-video video { aspect-ratio: 1288 / 1096; }
   .grid-video__labels { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
   /* Tighter than on a wide screen: a cell is 150 to 180px wide here and the label must not hide the footage. The type
