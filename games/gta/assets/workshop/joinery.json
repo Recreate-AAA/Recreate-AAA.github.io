@@ -1,0 +1,98 @@
+[
+  {
+    "name": "cabinet-end",
+    "a": [
+      -3.86,
+      -5.03
+    ],
+    "b": [
+      -2.248,
+      -5.155
+    ],
+    "bottom": 0.777,
+    "top": 3.29,
+    "thickness": 0.048,
+    "finish": "timber",
+    "collision": true
+  },
+  {
+    "name": "inner-jamb",
+    "a": [
+      -3.5527893081761004,
+      -13.91
+    ],
+    "b": [
+      -3.683,
+      -14.791
+    ],
+    "bottom": 0.36,
+    "top": 3.35,
+    "thickness": 0.145,
+    "finish": "plaster",
+    "collision": true
+  },
+  {
+    "name": "outer-jamb",
+    "a": [
+      -3.824,
+      -15.745
+    ],
+    "b": [
+      -3.971059748427673,
+      -16.74
+    ],
+    "bottom": 0.36,
+    "top": 3.35,
+    "thickness": 0.057,
+    "finish": "plaster",
+    "collision": true
+  },
+  {
+    "name": "door-header",
+    "a": [
+      -3.683,
+      -14.791
+    ],
+    "b": [
+      -3.824,
+      -15.745
+    ],
+    "bottom": 2.65,
+    "top": 3.35,
+    "thickness": 0.145,
+    "finish": "plaster",
+    "collision": true
+  },
+  {
+    "name": "door-leaf",
+    "a": [
+      -3.718,
+      -14.776
+    ],
+    "b": [
+      -4.819,
+      -14.633
+    ],
+    "bottom": 0.375,
+    "top": 2.65,
+    "thickness": 0.049,
+    "finish": "timber",
+    "collision": true
+  },
+  {
+    "name": "monitor",
+    "a": [
+      -0.795,
+      -16.244
+    ],
+    "b": [
+      -1.171,
+      -17.057
+    ],
+    "bottom": 1.67,
+    "top": 2.199,
+    "thickness": 0.044,
+    "finish": "steel",
+    "collision": false
+  }
+]

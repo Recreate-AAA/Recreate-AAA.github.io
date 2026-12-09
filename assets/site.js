@@ -152,9 +152,9 @@
       alt: [["The original Elden Ring: Radahn above the arena among floating purple rocks", "alt-elden-a"], ["The recreation at the same moment", "alt-elden-b"]],
     },
     gta: {
-      src: "media/gta/demo.mp4",
+      src: "media/gta/demo.mp4", link: "games/gta/",
       stills: ["media/figures/hero-gta-original.webp", "media/figures/hero-gta-recreation.webp"],
-      alt: [["A shooter behind a car, aiming at a police truck"], ["The recreation at the same moment"]],
+      alt: [["The original GTA VI: a man crouched by a workbench as a light bursts overhead"], ["The recreation at the same moment"]],
     },
     nier: {
       src: "media/nier/demo.mp4", link: "games/nier/",

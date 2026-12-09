@@ -1,0 +1,1 @@
+{"camera_policy": "world", "view": "third", "orbit_m": 0, "pivot_m": 1.65, "eye_m": 1.65, "body_height_m": 1.82, "hfov_deg": 79.31458650878096, "initial_pose": [0, 0, 0, -0.057903724973961186], "walk_m_s": 2.35, "sprint_m_s": 3.7, "turn_deg_s": 108, "pitch_deg_s": 75, "response_per_s": 15, "look_response_per_s": 18, "mouse_yaw_deg": 0.12, "mouse_pitch_deg": -0.1, "keys": {}}
