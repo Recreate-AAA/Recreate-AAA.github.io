@@ -151,339 +151,101 @@ h1 {
 .figure figure { margin: 0; }
 
 /* Evaluation pipeline */
-.pipeline {
-  --pipeline-axis: 98px;
-  max-width: var(--full);
-  margin-top: 32px;
-}
-
-/* Reference recording → Build → Replay → candidate recording. */
-.pipeline__flow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.7fr) 44px minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-
-.pipeline p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-2);
-}
-
-.pipeline h3 {
-  margin: 0;
-  font-size: inherit;
-  line-height: 1.3;
-  font-weight: 600;
-}
-
-.pipeline__recording {
-  align-self: stretch;
-  padding: 12px;
-  border: 1px solid #c4d8ec;
-  border-radius: 10px;
-  background: #edf4fb;
-}
-
-.pipeline__recording b {
-  font-weight: 600;
-}
-
-.pipeline__recording--candidate {
-  border-color: #c9ddcd;
-  background: #eef6ef;
-}
-
-.pipeline__frame {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 3px;
-}
-
-.pipeline p.pipeline__label {
-  margin: 10px 0 2px;
-  font-size: inherit;
-  color: var(--text);
-}
-
-.pipeline__work {
-  min-width: 0;
-  text-align: center;
-}
-
-.pipeline__headings, .pipeline__captions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-.pipeline__headings {
-  align-items: center;
-  height: 42px;
-}
-
-.pipeline__icon-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  height: 112px;
-}
-
-.pipeline__icon-row img {
-  justify-self: center;
-  width: 96px;
-  height: 96px;
-  max-width: none;
-}
-
-.pipeline__icon-row .pipeline__replay-icon {
-  width: 112px;
-  height: 112px;
-}
-
-.pipeline__captions {
-  margin-top: 12px;
-}
-
-/* Stop each shaft inside its arrowhead so it cannot protrude past the tip. */
-.pipeline__arrow {
-  display: block;
+.pipeline { max-width: var(--full); container-type: inline-size; }
+.pipeline__diagram { position: relative; color: var(--text-2); text-align: center; font-size: 15px; line-height: 1.35; }
+.pipeline__diagram h3 { margin: 0; color: var(--text); font-size: 1.2em; font-weight: 600; line-height: 1.3; }
+.pipeline__diagram p { margin: .25em 0 0; font-size: inherit; line-height: inherit; }
+.pipeline__diagram img { display: block; width: 4em; margin: 0 auto; }
+.pipeline__reference img, .pipeline__candidate img { width: 100%; margin-top: .5em; border-radius: .3em; }
+.pipeline__browser {
+  margin-bottom: .5em;
+  padding-top: .8em;
+  border: 1px solid var(--text-3);
+  border-radius: .35em;
+  overflow: hidden;
+  background: var(--panel);
   position: relative;
-  width: 100%;
-  min-width: 28px;
-  height: 4px;
-  background: linear-gradient(to right, var(--text-3) calc(100% - 10px), transparent calc(100% - 10px));
 }
-
-.pipeline__arrow::after {
+.pipeline__browser::before {
   content: "";
   position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  border-left: 12px solid var(--text-3);
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-}
-
-.pipeline__flow > .pipeline__arrow {
-  margin-top: calc(var(--pipeline-axis) - 2px);
-}
-
-.pipeline__connections {
-  position: relative;
-  height: 44px;
-  margin: 0 12% 40px;
-  border: 3px solid var(--text-3);
-  border-top: 0;
-}
-
-.pipeline__judge-arrow {
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 4px;
-  height: 32px;
-  transform: translateX(-50%);
-  background: linear-gradient(to bottom, var(--text-3) calc(100% - 10px), transparent calc(100% - 10px));
-}
-
-.pipeline__judge-arrow::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  border-top: 12px solid var(--text-3);
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-}
-
-/* Rubrics → Judge → Results. Both side items share the same layout. */
-.pipeline__evaluation {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(28px, 1fr) 128px minmax(28px, 1fr) minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-
-.pipeline__item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 112px;
-}
-
-.pipeline__item > img {
-  width: 80px;
-  height: 80px;
-  flex-shrink: 0;
-}
-
-.pipeline__item h3 {
-  margin-bottom: 4px;
-}
-
-.pipeline__evaluation > .pipeline__arrow {
-  margin-top: 54px;
-}
-
-.pipeline__judge {
-  justify-self: center;
-  width: 128px;
-  text-align: center;
-}
-
-.pipeline__judge-icon {
-  position: relative;
-  width: 104px;
-  height: 112px;
-  margin: 0 auto 12px;
-}
-
-/* The circle sits behind the robot; the antenna extends above it. */
-.pipeline__judge-icon::before {
-  content: "";
-  position: absolute;
-  inset: 4px 0;
+  top: .28em;
+  left: .4em;
+  width: .25em;
+  height: .25em;
   border-radius: 50%;
-  background: #d9d2e9;
+  background: var(--text-3);
+  box-shadow: .45em 0 var(--text-3), .9em 0 var(--text-3);
+}
+.pipeline__browser img { width: 100%; }
+.pipeline__wiki { text-align: left; }
+.pipeline__wiki blockquote { margin: 0; line-height: 1.45; }
+.pipeline__wiki img { width: 100%; height: 5em; object-fit: contain; }
+.pipeline__pose { display: grid; grid-template-columns: 1fr 42%; gap: .6em; align-items: center; }
+.pipeline__questions { display: grid; text-align: left; gap: 2em; }
+.pipeline__questions > div {
+  position: relative;
+  padding: .65em .85em;
+  margin-right: .8em;
+  background: white;
+  border: 1px solid #b0b0b0;
+  border-radius: .5em;
+  box-shadow:
+    .4em -.4em white, .4em -.4em 0 1px #b0b0b0,
+    .8em -.8em white, .8em -.8em 0 1px #b0b0b0;
+}
+.pipeline__judge img { width: 5em; background: radial-gradient(circle, #ded7ee 59%, transparent 60%); }
+.pipeline__results table { width: 100%; border-collapse: collapse; margin-top: .65em; font-size: inherit; }
+.pipeline__results th, .pipeline__results td { padding: .36em 0; font-weight: 400; }
+.pipeline__results thead { border-bottom: 1px solid var(--rule); }
+.pipeline__results tbody td { text-align: left; width: 55%; }
+.pipeline__results tbody :is(span, i) { display: inline-block; width: 20%; text-align: center; color: var(--pass); font-style: normal; font-weight: 600; }
+.pipeline__results tbody i { color: var(--fail); }
+.pipeline__results tfoot { border-top: 1px solid var(--text-3); color: var(--text); }
+.pipeline__results tfoot > tr > * { font-weight: 600; }
+.pipeline__numerator { display: block; border-bottom: 1px solid currentColor; padding-bottom: .15em; margin-bottom: .15em; }
+.pipeline__links { display: none; color: var(--text-3); }
+.pipeline__links > path { fill: none; stroke: currentColor; stroke-width: 2; marker-end: url(#flow-tip); }
+
+/* Coordinates follow the connector viewBox, in units of 1/1080 of the figure width. */
+@container (min-width: 860px) {
+  .pipeline__diagram { --u: calc(100cqw / 1080); height: calc(530 * var(--u)); font-size: calc(15 * var(--u)); }
+  .pipeline__links { display: block; width: 100%; }
+  .pipeline__diagram > div { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
+  .pipeline__reference { --x: 0; --y: 8; --w: 188; }
+  .pipeline__build { --x: 205; --y: 66; --w: 90; }
+  .pipeline__game { --x: 283; --y: 8; --w: 190; display: flex; flex-direction: column-reverse; }
+  .pipeline__browser { width: calc(132 * var(--u)); margin: 1.4em auto 0; }
+  .pipeline__replay { --x: 448; --y: 66; --w: 116; }
+  .pipeline__candidate { --x: 568; --y: 8; --w: 188; }
+  .pipeline__candidate h3 { white-space: nowrap; }
+  .pipeline__wiki { --x: 0; --y: 266; --w: 230; }
+  .pipeline__wiki > blockquote { margin: .65em 0 1.5em; }
+  .pipeline__draft { --x: 258; --y: 360; --w: 144; }
+  .pipeline__questions { --x: 460; --y: 390; --w: 296; transform: translateY(-50%); gap: 2.25em; }
+  .pipeline__questions > div { min-height: 7.2em; display: grid; align-content: center; }
+  .pipeline__judge { --x: 907; --y: 82.5; --w: 90; }
+  .pipeline__results { --x: 835; --y: 290; --w: 234; }
 }
 
-.pipeline__judge-icon img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 148px;
-  height: 148px;
-  max-width: none;
-}
-
-.pipeline p.pipeline__description {
-  max-width: 40rem;
-  margin: 22px auto 0;
-  text-align: center;
-  font-size: 15px;
-}
-
-
-@media (max-width: 1050px) {
-  .pipeline__flow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    max-width: 28rem;
-    margin-inline: auto;
-  }
-
-  .pipeline__flow > .pipeline__arrow {
-    width: 40px;
-    justify-self: center;
-    transform: rotate(90deg);
-    margin-block: 8px;
-  }
-
-  .pipeline__recording {
-    width: 100%;
-  }
-
-  .pipeline__connections {
-    height: 36px;
-    max-width: 28rem;
-    margin: 0 auto 12px;
-    border: 0;
-  }
-
-  .pipeline__judge-arrow {
-    top: 0;
-    height: 36px;
-  }
-
-  .pipeline__evaluation {
-    grid-template-columns: minmax(0, 1fr) 28px 104px 28px minmax(0, 1fr);
-    gap: 8px;
-    max-width: 28rem;
-    margin-inline: auto;
-  }
-
-  .pipeline__item {
-    flex-direction: column;
-    gap: 0;
-    text-align: center;
-  }
-
-  .pipeline__item > img {
-    width: 112px;
-    height: 112px;
-    max-width: none;
-  }
-
-  .pipeline__item h3 {
-    margin: 12px 0 4px;
-  }
-
-  .pipeline__judge {
-    width: 104px;
-  }
-
-}
-
-@media (max-width: 480px) {
-  .pipeline__icon-row {
-    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .pipeline__icon-row img {
-    width: 72px;
-    height: 72px;
-  }
-
-  .pipeline__icon-row .pipeline__replay-icon {
-    width: 84px;
-    height: 84px;
-  }
-
-  .pipeline__evaluation {
-    grid-template-columns: minmax(0, 1fr) 28px 88px 28px minmax(0, 1fr);
-    gap: 4px;
-  }
-
-  .pipeline__judge {
-    width: 88px;
-  }
-
-  .pipeline__judge-icon {
-    width: 88px;
-  }
-
-  .pipeline__judge-icon::before {
-    inset: 12px 0;
-  }
-
-  .pipeline__judge-icon img {
-    width: 128px;
-    height: 128px;
-  }
-
-  .pipeline__item > img {
-    width: 88px;
-  }
-
-  .pipeline__item--results h3 {
-    width: calc(100% + 24px);
-    margin-inline: -12px;
-  }
-
-  .pipeline__item p {
-    font-size: 12px;
-  }
-
+@container (width < 860px) {
+  .pipeline__diagram { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 34px; align-items: center; max-width: 580px; margin: auto; }
+  .pipeline__diagram > div { position: relative; }
+  .pipeline__diagram > div::before { content: "→"; position: absolute; top: 50%; left: -17px; transform: translate(-50%, -50%); color: var(--text-3); font-size: 24px; }
+  .pipeline__diagram > .pipeline__reference::before, .pipeline__diagram > .pipeline__wiki::before { content: none; }
+  .pipeline__diagram > :is(.pipeline__game, .pipeline__replay, .pipeline__questions, .pipeline__judge)::before { content: "↓"; top: -14px; left: 50%; }
+  .pipeline__reference { grid-row: 1 / 3; align-self: start; }
+  .pipeline__game { grid-area: 2 / 2; }
+  .pipeline__replay { grid-area: 3 / 2; }
+  .pipeline__diagram > .pipeline__candidate::before { content: "←"; left: calc(100% + 17px); }
+  .pipeline__wiki, .pipeline__draft { margin-top: 1.5em; }
+  .pipeline__wiki > blockquote { margin: .6em 0 1em; }
+  .pipeline__pose { grid-template-columns: 1fr; }
+  .pipeline__questions { grid-column: span 2; margin-top: 1em; }
+  .pipeline__diagram > .pipeline__questions::before { top: -28px; left: calc(75% + 8px); }
+  .pipeline__judge, .pipeline__results { grid-column: span 2; }
+  .pipeline__results { width: min(100%, 17em); margin-inline: auto; }
+  .pipeline__diagram > .pipeline__results::before { content: "↓"; top: -14px; left: 50%; }
 }
 
 /* The leaderboard: builds grouped by game, the overall pass rate as a bar and a number */
