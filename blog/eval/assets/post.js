@@ -99,38 +99,82 @@
     node.append(...content);
     return node;
   };
-  const sourceRate = (rate, className, en, zh) => {
-    const node = cell("td", `lb__pct lb__source ${className}`,
-      cell("span", "lb__label", both(`${en}: `, `${zh}：`)),
-      typeof rate === "number" ? percent(rate) : "—");
-    if (typeof rate !== "number") node.append(cell("span", "lb__missing", both("Not available", "暂无数据")));
-    return node;
-  };
-  for (const group of $$("[data-part=leaderboard] tbody[data-game]")) {
-    const summary = group.closest("table").dataset.view === "summary";
-    for (const line of (DATA.leaderboard || {})[group.dataset.game] || []) {
+  const groups = $$("[data-part=leaderboard] tbody[data-game]");
+  for (const group of groups) {
+    for (const line of DATA.leaderboard[group.dataset.game]) {
       const model = cell("th", "", line.model);
       model.scope = "row";
-      const overall = cell("td", summary ? "lb__overall" : "lb__overall lb__pct", percent(line.rate));
-      if (summary) {
-        const fill = cell("span", "bar__fill");
-        fill.style.width = `${Math.max(0, Math.min(1, line.rate)) * 100}%`;
-        const track = cell("span", "bar__track", fill);
-        track.setAttribute("aria-hidden", "true");
-        overall.replaceChildren(cell("div", "lb__meter", track, cell("span", "bar__value", percent(line.rate))));
-      }
-      /* The setting's own label only shows on a phone, where its column heading is gone */
+      const fill = cell("span", "bar__fill");
+      fill.style.width = `${line.rate * 100}%`;
+      const track = cell("span", "bar__track", fill);
+      track.setAttribute("aria-hidden", "true");
+      const overall = cell("td", "lb__overall", cell("div", "lb__meter", track, cell("span", "bar__value", percent(line.rate))));
       const setting = cell("td", "lb__setting", cell("span", "lb__label", both("Tripo + replay: ", "Tripo + 回放：")),
         both(line.tripoReplay ? "Yes" : "No", line.tripoReplay ? "有" : "无"));
-      const row = cell("tr", "", model, cell("td", "lb__harness", line.harness), setting, overall);
-      if (!summary) {
-        row.append(cell("td", "lb__pct", percent(line.gameplay)), cell("td", "lb__pct", percent(line.visual)),
-          sourceRate(line.wiki, "lb__wiki", "Wiki", "Wiki 题"),
-          sourceRate(line.nonWiki, "lb__nonwiki", "Non-wiki", "非 Wiki 题"));
-      }
-      group.append(row);
+      group.append(cell("tr", "", model, cell("td", "lb__harness", line.harness), setting, overall));
     }
   }
+
+  /* Figure 7 keeps the leaderboard order and a common scale across games and views. */
+  const chart = $(".scores");
+  const metrics = {
+    gameplay: ["Gameplay", "玩法机制"], visual: ["Visual", "视觉还原"],
+    wiki: ["Wiki", "Wiki 题"], nonWiki: ["Non-wiki", "非 Wiki 题"], rate: ["Overall", "总体"],
+  };
+  const views = { type: ["gameplay", "visual"], source: ["wiki", "nonWiki"], overall: ["rate"] };
+  const peak = Math.max(...Object.values(DATA.leaderboard).flat().flatMap(row =>
+    Object.keys(metrics).map(key => row[key] ?? 0)));
+  const ceiling = Math.max(50, Math.ceil(peak * 100 / 10) * 10);
+  const drawScores = () => {
+    const game = $("[data-game][aria-pressed=true]", chart).dataset.game;
+    const keys = views[$("[data-view][aria-pressed=true]", chart).dataset.view];
+    $(".scores__legend", chart).replaceChildren(...keys.map(key => cell("span", "", both(...metrics[key]))));
+    const plot = document.createDocumentFragment();
+    for (const group of groups) {
+      if (game !== "all" && group.dataset.game !== game) continue;
+      const rows = DATA.leaderboard[group.dataset.game];
+      const heading = cell("div", "scores__heading");
+      for (const title of $$(".lb__game th > span", group)) heading.append(title.cloneNode(true));
+      plot.append(heading);
+      if (rows.every(row => keys.every(key => row[key] == null))) {
+        plot.append(cell("div", "scores__empty", both("No breakdown by rubric source is available for this game.", "该游戏暂无按题目来源划分的数据。")));
+        continue;
+      }
+      const axis = cell("div", "scores__axis");
+      axis.setAttribute("aria-hidden", "true");
+      for (let n = 0; n <= 5; n++) axis.append(cell("span", "", `${ceiling * n / 5}%`));
+      plot.append(axis);
+      for (const row of rows) {
+        const setup = cell("small", "", row.harness);
+        setup.append(row.tripoReplay ? both(" with Tripo + replay", "（含 Tripo + 回放）") :
+          both(" without Tripo + replay", "（不含 Tripo + 回放）"));
+        const bars = cell("div", "scores__bars");
+        for (const key of keys) {
+          const rate = row[key];
+          const bar = cell("div", "scores__bar", cell("span", "scores__sr", both(...metrics[key])));
+          if (rate == null) {
+            bar.append(both("Not available", "暂无数据"));
+          } else {
+            const fill = cell("span", "scores__fill");
+            fill.style.width = `${rate * 10000 / ceiling}%`;
+            bar.append(fill, cell("span", "scores__value", `${(rate * 100).toFixed(1)}%`));
+          }
+          bars.append(bar);
+        }
+        plot.append(cell("div", "scores__row", cell("div", "scores__model", row.model, setup), bars));
+      }
+    }
+    $(".scores__plot", chart).replaceChildren(plot);
+  };
+  for (const control of $$("button", chart)) {
+    control.setAttribute("aria-pressed", String(control.getAttribute("aria-pressed") === "true"));
+    control.addEventListener("click", () => {
+      for (const item of $$("button", control.parentElement)) item.setAttribute("aria-pressed", String(item === control));
+      drawScores();
+      if (chart.getBoundingClientRect().top < 0) chart.scrollIntoView({ block: "start" });
+    });
+  }
+  drawScores();
 
   /* Videos play while on screen. One the viewer paused, or that a question moved, stays where it is. */
   const scrolledAway = new WeakSet();

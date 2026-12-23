@@ -115,70 +115,23 @@
         <span data-l="zh" lang="zh-CN"><b>图 2.</b> 总体通过率。</span>
       </figcaption>
     </figure>
-
-    <!-- Figure 3 and, after its caption, the folded list of every question on the same recording -->
-    <div class="case" data-case="sf6">
-      <figure class="figure" id="fig-2">
-        <div class="sbs">
-          <div class="sbs__labels" aria-hidden="true">
-            <span><span data-l="en">Original</span><span data-l="zh" lang="zh-CN">原版</span></span>
-            <span><span data-l="en">Recreation</span><span data-l="zh" lang="zh-CN">复刻版</span></span>
-          </div>
-          <video poster="media/sf6-drive-impact.webp" data-stack-poster="media/sf6-drive-impact-stack.webp" width="1920" height="540" muted loop playsinline controls preload="metadata" data-autoplay aria-label="Street Fighter 6, Drive Impact into the wall: the original and the recreation under the same inputs">
-            <source src="media/sf6-drive-impact-stack.mp4" type="video/mp4" media="(max-width: 760px)">
-            <source src="media/sf6-drive-impact.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="tl" data-part="timeline" data-lane-en="Gameplay|Visual" data-lane-zh="玩法|视觉"></div>
-        <p class="tl__readout" data-part="readout" aria-live="polite">
-          <span data-l="en">Select a marker to jump to that moment and read the judge’s reason.</span>
-          <span data-l="zh" lang="zh-CN">点击时间轴上的标记，跳到对应时刻并查看裁判的理由。</span>
-        </p>
-        <figcaption>
-          <span data-l="en"><b>Figure 3.</b> Street Fighter 6, original (left) and an agent’s recreation (right) driven side by side using identical keystrokes.</span>
-          <span data-l="zh" lang="zh-CN"><b>图 3.</b> 《街头霸王6》原版（左）与智能体复刻版（右）在相同按键输入下的并排运行对比。</span>
-        </figcaption>
-      </figure>
-      <details class="allq">
-        <summary><span data-l="en">All 17 questions on this recording</span><span data-l="zh" lang="zh-CN">这段录像的全部 17 道题</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <ol class="qs" data-part="questions" data-whole-en="Whole recording" data-whole-zh="整段录像"></ol>
-      </details>
-    </div>
   </section>
 
   <article class="article wrap">
 
-    <section class="sec" id="why">
-      <h2 data-l="en">Why Recreation?</h2>
-      <h2 data-l="zh" lang="zh-CN">为什么要做“游戏复刻”？</h2>
+    <div class="sec">
       <p data-l="en">Benchmarks for automated game development are emerging rapidly [<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]. Most follow an open-ended setup: give an agent a prompt, then ask a language model to grade the resulting game. Because an open-ended prompt admits countless valid designs, there is no ground truth, and the evaluation rests on that model’s subjective notion of what makes a game “good.”</p>
-      <p data-l="en">We are introducing a new benchmark that <b>challenges coding agents to recreate existing games from recordings of human gameplay</b>. With the original game as ground truth, an LLM judge can verify whether the same inputs produce the same outcomes at the same moments, without relying on the model’s own preferences. Recreation also measures how well an agent can infer game mechanics from video (Figure 4).</p>
       <p data-l="zh" lang="zh-CN">面向游戏开发的 AI 评测基准正在快速涌现 [<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]。目前主流的做法通常是开放式生成：给智能体一段提示词，再让大语言模型去给生成的游戏打分。然而，一句提示词可以对应无数种合理的游戏设计。由于缺乏客观真值（Ground Truth），最终得分往往完全取决于大语言模型对“什么是好游戏”的主观偏好。</p>
-      <p data-l="zh" lang="zh-CN">我们推出了一项新的评测基准，<b>要求代码智能体根据人类游玩的录像复刻现有游戏</b>。有了原版游戏作为评测依据，担任裁判的语言模型只需核验相同的输入是否在相同的时刻产生相同的结果，无需依据模型自身对游戏玩法的偏好来打分。游戏复刻还考察了智能体能在多大程度上通过观看游戏录像理解游戏机制（图 4）。</p>
-
-      <!-- A mechanic read wrongly from footage: Celeste checkpoint 2, one of the recordings the builder was given,
-           from 6.0 to 9.7 s. The judge failed "Dash distance" on this replay. -->
-      <figure class="figure" id="fig-3">
-        <div class="sbs">
-          <div class="sbs__labels" aria-hidden="true"><span><span data-l="en">Original</span><span data-l="zh" lang="zh-CN">原版</span></span><span><span data-l="en">Recreation</span><span data-l="zh" lang="zh-CN">复刻版</span></span></div>
-          <video poster="media/celeste-dash.webp" data-stack-poster="media/celeste-dash-stack.webp" width="1708" height="480" muted loop playsinline controls preload="none" data-autoplay aria-label="Celeste under the same inputs: the original’s dash reaches the pillar, the recreation’s falls short">
-            <source src="media/celeste-dash-stack.mp4" type="video/mp4" media="(max-width: 760px)">
-            <source src="media/celeste-dash.mp4" type="video/mp4">
-          </video>
-        </div>
-        <figcaption>
-          <span data-l="en"><b>Figure 4.</b> Celeste, under the same inputs: the original’s dash reaches the pillar, while the recreation’s falls short. The agent was given this very recording.</span>
-          <span data-l="zh" lang="zh-CN"><b>图 4.</b> 《蔚蓝》，相同输入下：原版的冲刺够到了柱子，复刻版的冲刺却差了一截。这段录像正是智能体的视频输入之一。</span>
-        </figcaption>
-      </figure>
-    </section>
+      <p data-l="en">We are introducing a new benchmark that <b>challenges coding agents to recreate existing games from recordings of human gameplay</b>. Using trajectories from real human gameplay, we evaluate each recreation through deterministic input replay and fine-grained rubrics grounded in community wikis.</p>
+      <p data-l="zh" lang="zh-CN">我们推出了一项新的评测基准，<b>要求代码智能体根据人类游玩的录像复刻现有游戏</b>。我们基于真实玩家的游玩轨迹，通过确定性输入回放和以社区 Wiki 为依据的细粒度评分准则，评测每个复刻版本。</p>
+    </div>
 
     <section class="sec" id="how">
       <h2 data-l="en">How We Evaluate</h2>
       <h2 data-l="zh" lang="zh-CN">评测方法</h2>
       <figure class="figure pipeline">
         <div class="pipeline__diagram">
-          <svg class="pipeline__links" viewBox="0 0 1080 530" aria-hidden="true">
+          <svg class="pipeline__links" viewBox="0 0 1080 660" aria-hidden="true">
             <defs>
               <marker id="flow-tip" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
                 <path d="M0 0 10 6 0 12Z" fill="currentColor"/>
@@ -190,27 +143,26 @@
             <path d="M451 96H478"/>
             <path d="M534 96H561"/>
             <path d="M763 96H905"/>
-            <path d="M94 176V202A28 28 0 0 0 122 230H756A28 28 0 0 0 784 202V148A28 28 0 0 1 812 120H905"/>
-            <!-- The rubric agent uses the reference and the wiki. -->
-            <circle cx="330" cy="230" r="4" fill="currentColor"/>
-            <path d="M330 230V357"/>
-            <path d="M240 390H292"/>
-            <path d="M368 390H383" style="marker-end:none"/>
-            <path d="M383 390A28 28 0 0 0 411 362V347A28 28 0 0 1 439 319H453"/>
-            <path d="M383 390A28 28 0 0 1 411 418V433A28 28 0 0 0 439 461H453"/>
-            <!-- Both kinds of rubrics go to the same judge. -->
-            <path d="M763 319H784A28 28 0 0 0 812 291" style="marker-end:none"/>
-            <circle cx="812" cy="291" r="4" fill="currentColor"/>
-            <path d="M763 461H784A28 28 0 0 0 812 433V172A28 28 0 0 1 840 144H905"/>
-            <path d="M952 192V279"/>
+            <path d="M28 152V215A28 28 0 0 0 56 243H756A28 28 0 0 0 784 215V148A28 28 0 0 1 812 120H905"/>
+            <path d="M195 188H478A28 28 0 0 0 506 160V154"/>
+            <!-- The reference footage and wiki ground individual questions. -->
+            <circle cx="292" cy="243" r="4" fill="currentColor"/>
+            <path class="pipeline__source-link" d="M292 243V289A28 28 0 0 0 320 317H343"/>
+            <path class="pipeline__source-link" d="M275 429H343"/>
+            <path class="pipeline__source-link" d="M275 541H343"/>
+            <path d="M763 429H784A28 28 0 0 0 812 401V172A28 28 0 0 1 840 144H905"/>
+            <path d="M952 192V312"/>
           </svg>
 
           <div class="pipeline__reference">
             <h3 data-l="en">Human gameplay</h3>
             <h3 data-l="zh" lang="zh-CN">人类实机游玩</h3>
             <img src="media/pairs/ref_move_hphk_block_look_9.50s.webp" alt="">
-            <p data-l="en">Video and recorded inputs</p>
-            <p data-l="zh" lang="zh-CN">视频和玩家输入记录</p>
+            <div class="pipeline__inputs">
+              <span data-l="en">Inputs</span>
+              <span data-l="zh" lang="zh-CN">输入</span>
+              <img src="media/pipeline/inputs.svg" alt="→ ↓ ↓ B A" width="224" height="36">
+            </div>
           </div>
           <div class="pipeline__build">
             <img src="media/pipeline/robot.svg" alt="">
@@ -237,41 +189,53 @@
             <p data-l="zh" lang="zh-CN">用相同的玩家输入回放所得的录像</p>
           </div>
 
-          <div class="pipeline__wiki">
-            <h3 data-l="en">Community wiki</h3>
-            <h3 data-l="zh" lang="zh-CN">社区 Wiki</h3>
-            <blockquote cite="https://wiki.supercombo.gg/w/Street_Fighter_6/Gauges#Drive_Impact">
-              <span data-l="en">“Wall Splat: occurs if Drive Impact connects near the corner on hit or block…”</span>
-              <span data-l="zh" lang="zh-CN">“撞墙：斗气迸放在版边附近命中或被防御时触发……”</span>
-            </blockquote>
-            <div class="pipeline__pose">
+          <div class="pipeline__examples">
+            <div class="pipeline__video-source">
+              <h3 data-l="en">Gameplay video</h3>
+              <h3 data-l="zh" lang="zh-CN">实机录像</h3>
+              <img src="media/pairs/ref_move_hphk_block_look_9.50s.webp" alt="">
+            </div>
+            <div class="pipeline__wiki">
+              <h3 data-l="en">Community wiki</h3>
+              <h3 data-l="zh" lang="zh-CN">社区 Wiki</h3>
               <blockquote cite="https://wiki.supercombo.gg/w/Street_Fighter_6/Gauges#Drive_Impact">
-                <span data-l="en">“Drive Impact (DI) is a forward-lunging strike…”</span>
-                <span data-l="zh" lang="zh-CN">“斗气迸放（DI）是一种向前突进的打击……”</span>
+                <span data-l="en">“Wall Splat: occurs if Drive Impact connects near the corner on hit or block…”</span>
+                <span data-l="zh" lang="zh-CN">“撞墙：斗气迸放在版边附近命中或被防御时触发……”</span>
               </blockquote>
-              <img src="media/pairs/wiki_SF6_Ryu_hphk.webp" alt="Drive Impact punch shown in the community wiki">
+              <div class="pipeline__pose">
+                <blockquote cite="https://wiki.supercombo.gg/w/Street_Fighter_6/Gauges#Drive_Impact">
+                  <span data-l="en">“Drive Impact (DI) is a forward-lunging strike…”</span>
+                  <span data-l="zh" lang="zh-CN">“斗气迸放（DI）是一种向前突进的打击……”</span>
+                </blockquote>
+                <img src="media/pairs/wiki_SF6_Ryu_hphk.webp" alt="Drive Impact punch shown in the community wiki">
+              </div>
+            </div>
+            <div class="pipeline__questions">
+              <div>
+                <span data-l="en">Visual fidelity</span>
+                <span data-l="zh" lang="zh-CN">视觉还原</span>
+                <p data-l="en">At 9.23 s, after the player presses Y, does ink splash across the screen as in the video?</p>
+                <p data-l="zh" lang="zh-CN">玩家按下 Y 键后，画面在第 9.23 秒是否像原版录像中那样出现飞溅的墨迹？</p>
+              </div>
+              <div>
+                <span data-l="en">Gameplay mechanics</span>
+                <span data-l="zh" lang="zh-CN">玩法机制</span>
+                <p data-l="en">Does the defender hit the wall after blocking in the corner?</p>
+                <p data-l="zh" lang="zh-CN">防守方在版边防御后是否仍会撞墙？</p>
+              </div>
+              <div>
+                <span data-l="en">Visual fidelity</span>
+                <span data-l="zh" lang="zh-CN">视觉还原</span>
+                <p data-l="en">Does the attacker lunge forward as in the wiki illustration?</p>
+                <p data-l="zh" lang="zh-CN">进攻方是否像 Wiki 插图中那样向前突进出拳？</p>
+              </div>
             </div>
           </div>
           <div class="pipeline__draft">
-            <img src="media/pipeline/ulist.svg" alt="">
             <h3 data-l="en">Rubrics</h3>
             <h3 data-l="zh" lang="zh-CN">评分准则</h3>
-            <p data-l="en">Generated by an agent and human-validated</p>
+            <p data-l="en">Generated by an agent from wiki and videos, then human-validated</p>
             <p data-l="zh" lang="zh-CN">智能体生成，人工审核</p>
-          </div>
-          <div class="pipeline__questions">
-            <div>
-              <h3 data-l="en">Gameplay mechanics</h3>
-              <h3 data-l="zh" lang="zh-CN">玩法机制</h3>
-              <p data-l="en">Does the defender hit the wall after blocking in the corner?</p>
-              <p data-l="zh" lang="zh-CN">防守方在版边防御后是否仍会撞墙？</p>
-            </div>
-            <div>
-              <h3 data-l="en">Visual fidelity</h3>
-              <h3 data-l="zh" lang="zh-CN">视觉还原</h3>
-              <p data-l="en">Does the attacker lunge forward as in the wiki illustration?</p>
-              <p data-l="zh" lang="zh-CN">进攻方是否像 Wiki 插图中那样向前突进出拳？</p>
-            </div>
           </div>
           <div class="pipeline__judge">
             <img src="media/pipeline/robot.svg" alt="">
@@ -293,12 +257,6 @@
                 <tr><th scope="row">2</th><td><i>✕</i><span>✓</span><i>✕</i><i>✕</i>…</td></tr>
                 <tr><th scope="row">3</th><td><span>✓</span><span>✓</span><span>✓</span>…</td></tr>
               </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row"><span data-l="en">Pass rate</span><span data-l="zh" lang="zh-CN">通过率</span></th>
-                  <td><span data-l="en"><span class="pipeline__numerator">Passed rubrics</span>Total rubrics</span><span data-l="zh" lang="zh-CN"><span class="pipeline__numerator">通过项数</span>总项数</span></td>
-                </tr>
-              </tfoot>
             </table>
           </div>
         </div>
@@ -306,6 +264,35 @@
 
       <p data-l="en">In each task, an agent is given recordings of real human gameplay, including the videos and the inputs. The agents have to then build a playable web recreation. Initialized from the same starting states, we replay the recorded human inputs on the candidate game and capture the resulting footage. An automated judge compares the reference and candidate recordings on rubrics based on the video and the game's wiki.</p>
       <p data-l="zh" lang="zh-CN">在每个任务中，智能体都会获得真实人类游玩的记录，包括视频和输入操作。随后，智能体需要构建一个可游玩的 Web 端复刻游戏。我们将候选游戏置于相同的初始状态，回放记录的人类输入操作，并采集运行画面。自动裁判模型依据源自视频和游戏 Wiki 的评分准则，对比原版与候选游戏的录像。</p>
+
+      <!-- Figure 3 and, after its caption, the folded list of every question on the same recording -->
+      <div class="case" data-case="sf6">
+        <figure class="figure" id="fig-2">
+          <div class="sbs">
+            <div class="sbs__labels" aria-hidden="true">
+              <span><span data-l="en">Original</span><span data-l="zh" lang="zh-CN">原版</span></span>
+              <span><span data-l="en">Recreation</span><span data-l="zh" lang="zh-CN">复刻版</span></span>
+            </div>
+            <video poster="media/sf6-drive-impact.webp" data-stack-poster="media/sf6-drive-impact-stack.webp" width="1920" height="540" muted loop playsinline controls preload="metadata" data-autoplay aria-label="Street Fighter 6, Drive Impact into the wall: the original and the recreation under the same inputs">
+              <source src="media/sf6-drive-impact-stack.mp4" type="video/mp4" media="(max-width: 760px)">
+              <source src="media/sf6-drive-impact.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tl" data-part="timeline" data-lane-en="Gameplay|Visual" data-lane-zh="玩法|视觉"></div>
+          <p class="tl__readout" data-part="readout" aria-live="polite">
+            <span data-l="en">Select a marker to jump to that moment and read the judge’s reason.</span>
+            <span data-l="zh" lang="zh-CN">点击时间轴上的标记，跳到对应时刻并查看裁判的理由。</span>
+          </p>
+          <figcaption>
+            <span data-l="en"><b>Figure 3.</b> Street Fighter 6, original (left) and an agent’s recreation (right) driven side by side using identical keystrokes.</span>
+            <span data-l="zh" lang="zh-CN"><b>图 3.</b> 《街头霸王6》原版（左）与智能体复刻版（右）在相同按键输入下的并排运行对比。</span>
+          </figcaption>
+        </figure>
+        <details class="allq">
+          <summary><span data-l="en">All 17 questions on this recording</span><span data-l="zh" lang="zh-CN">这段录像的全部 17 道题</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <ol class="qs" data-part="questions" data-whole-en="Whole recording" data-whole-zh="整段录像"></ol>
+        </details>
+      </div>
     </section>
 
     <section class="sec" id="tasks">
@@ -360,8 +347,8 @@
           </figure>
         </div>
         <figcaption>
-          <span data-l="en"><b>Figure 5.</b> Four evaluation sessions showing the original game and the agent’s recreation running side by side under identical inputs.</span>
-          <span data-l="zh" lang="zh-CN"><b>图 5.</b> 四组测试片段中，原版游戏与智能体复刻版在相同输入下的并排运行画面。</span>
+          <span data-l="en"><b>Figure 4.</b> Four evaluation sessions showing the original game and the agent’s recreation running side by side under identical inputs.</span>
+          <span data-l="zh" lang="zh-CN"><b>图 4.</b> 四组测试片段中，原版游戏与智能体复刻版在相同输入下的并排运行画面。</span>
         </figcaption>
       </figure>
     </section>
@@ -425,8 +412,8 @@
           <p><b><span data-l="en">Judge.</span><span data-l="zh" lang="zh-CN">裁判理由：</span></b> <span data-part="reason" lang="en"></span></p>
         </div>
         <figcaption>
-          <span data-l="en"><b>Figure 6.</b> Evidence presented to the judge on a single visual question: Ryu’s Shingeki (Drive Impact, HP+HK), blocked by Ken in the corner. Both the original game and the wiki show a lunging punch trailing black ink. The agent’s recreation throws a kick instead. The judge marks the item as failed and cites the mismatch.</span>
-          <span data-l="zh" lang="zh-CN"><b>图 6.</b> 单道视觉题呈递给裁判模型的证据视图：隆在版边使出 Drive Impact“进击”（Shingeki，HP+HK）被肯防御。原版画面与 Wiki 图鉴均显示为带有泼墨特效的突进冲拳。智能体的复刻版却踢出了一脚。裁判据此判定该题不通过（Fail），并给出具体理由。</span>
+          <span data-l="en"><b>Figure 5.</b> Evidence presented to the judge on a single visual question: Ryu’s Shingeki (Drive Impact, HP+HK), blocked by Ken in the corner. Both the original game and the wiki show a lunging punch trailing black ink. The agent’s recreation throws a kick instead. The judge marks the item as failed and cites the mismatch.</span>
+          <span data-l="zh" lang="zh-CN"><b>图 5.</b> 单道视觉题呈递给裁判模型的证据视图：隆在版边使出 Drive Impact“进击”（Shingeki，HP+HK）被肯防御。原版画面与 Wiki 图鉴均显示为带有泼墨特效的突进冲拳。智能体的复刻版却踢出了一脚。裁判据此判定该题不通过（Fail），并给出具体理由。</span>
         </figcaption>
       </figure>
     </section>
@@ -434,20 +421,22 @@
     <section class="sec" id="held-out">
       <h2 data-l="en">Held-Out Trajectories</h2>
       <h2 data-l="zh" lang="zh-CN">隐藏测试集：防止“面向录像编程”</h2>
-      <p data-l="en">An agent with access to the evaluation recordings could overfit (or even hardcode animations) to match those recordings rather than implementing generalizable game logic.</p>
-      <p data-l="en">To test whether agents truly capture underlying mechanics, we evaluate on held-out input trajectories. These sessions share the same game and starting states, but execute input sequences the agent never sees during development. In Celeste (Chapter 1), for instance, the agent is given 9 recordings to build the game, while the remaining 23 held-out recordings are reserved strictly for evaluation.</p>
-      <p data-l="zh" lang="zh-CN">如果智能体在开发阶段看得到测试录像，它就可能针对这些录像过拟合（甚至直接硬编码动画时间轴），而不是去实现真正通用的底层游戏逻辑。</p>
-      <p data-l="zh" lang="zh-CN">为了检验智能体是否真正掌握了游戏机制，我们引入了留出测试集（Held-out Trajectories）。这些测试沿用相同的游戏与初始状态，但输入序列是智能体在开发阶段从未见过的。以《蔚蓝》（Celeste）第一章为例，智能体仅能获得 32 段录像中的 9 段用于构建游戏，其余 23 段留出录像仅用于最终评分。</p>
-    
+      <p data-l="en">An agent with access to the evaluation recordings could “cheat” (e.g., by hardcoding the player’s movements) to match those recordings without implementing the underlying game mechanics.</p>
+      <p data-l="en">To account for this, we use held-out trajectories to test how the recreation responds to inputs the agent has never seen. Generally, we record two or more sessions from the exact same starting point in the game but with different input sequences. One recording is given to the agent while the others are held out for evaluation.</p>
+      <p data-l="en">In some games, it is difficult to start two recordings at exactly the same point. In these cases, we hold out only part of the trajectory. The agent is given a short clip from the beginning of the recording to establish the starting point, while the rest of the recording is held out for evaluation.</p>
+      <p data-l="zh" lang="zh-CN">如果智能体在开发阶段就能看到测试录像，它就可能通过“作弊”（例如把玩家的动作写死在代码里）来复现录像中的画面，而不必实现背后的游戏机制。</p>
+      <p data-l="zh" lang="zh-CN">为此，我们用留出的输入轨迹来测试复刻版如何响应智能体从未见过的输入。通常，我们会从游戏中完全相同的起点录制两段或更多录像，每次采用不同的输入序列。我们将其中一段录像提供给智能体，其余录像留作测试。</p>
+      <p data-l="zh" lang="zh-CN">有些游戏很难让两次录制从完全相同的起点开始。在这种情况下，我们只留出部分输入轨迹。我们向智能体提供录像开头的一小段，让它确定游戏的起点，剩余部分则留作测试。</p>
+
       <figure class="figure" id="fig-held-out">
         <div class="sbs">
-          <video width="2560" height="720" style="aspect-ratio: 32 / 9" muted loop playsinline controls preload="metadata" data-autoplay aria-label="Sekiro gourd upgrade: original and recreation comparison showing a held-out failure">
+          <video width="2560" height="720" style="aspect-ratio: 32 / 9" muted loop playsinline controls preload="metadata" data-autoplay aria-label="Sekiro room transitions in the original game and the recreation under the same inputs">
             <source src="media/sekiro-idol-rooftops-comparison.mp4" type="video/mp4">
           </video>
         </div>
         <figcaption>
-          <span data-l="en"><b>Held-out example.</b> The agent's game mostly works in the public part, but fails in held-out part. The agent could have seen this section of the map in other input videos.</span>
-          <span data-l="zh" lang="zh-CN"><b>留出测试示例。</b></span>
+          <span data-l="en"><b>Figure 6.</b> In Sekiro, GPT-6 Astra hardcoded how the rooms were connected. The recreation matched the player’s route in the first half of the recording, which we provided during development. For the second half, however, replaying the same inputs took the player through a different set of rooms.</span>
+          <span data-l="zh" lang="zh-CN"><b>图 6.</b> 在《只狼》中，GPT-6 Astra 把房间之间的连接关系写死在了代码里。我们只提供了录像的前半段，复刻版中玩家的行进路线在这一段与原版基本一致。然而，到了录像的后半段，回放相同的输入却让玩家经过了与原版不同的房间。</span>
         </figcaption>
       </figure>
     </section>
@@ -459,38 +448,25 @@
       <p data-l="zh" lang="zh-CN">目前，前沿智能体在两款游戏上的总通过率均未过半。在未见过的留出轨迹上，通过率更是明显下滑。</p>
 
       <figure class="figure" id="tab-results">
-        <table class="lb" data-part="leaderboard" data-view="details">
-          <thead>
-            <tr>
-              <th scope="col"><span data-l="en">Model</span><span data-l="zh" lang="zh-CN">模型</span></th>
-              <th scope="col" class="lb__harness"><span data-l="en">Harness</span><span data-l="zh" lang="zh-CN">框架</span></th>
-              <th scope="col" class="lb__setting"><span data-l="en">Tripo + replay</span><span data-l="zh" lang="zh-CN">Tripo + 回放</span></th>
-              <th scope="col" class="lb__overall lb__pct"><span data-l="en">Overall</span><span data-l="zh" lang="zh-CN">总体</span></th>
-              <th scope="col" class="lb__pct"><span data-l="en">Gameplay</span><span data-l="zh" lang="zh-CN">玩法机制</span></th>
-              <th scope="col" class="lb__pct"><span data-l="en">Visual</span><span data-l="zh" lang="zh-CN">视觉还原</span></th>
-              <th scope="col" class="lb__pct lb__source"><span data-l="en">Wiki</span><span data-l="zh" lang="zh-CN">Wiki 题</span></th>
-              <th scope="col" class="lb__pct lb__source"><span data-l="en">Non-wiki</span><span data-l="zh" lang="zh-CN">非 Wiki 题</span></th>
-            </tr>
-          </thead>
-          <tbody data-game="sekiro">
-            <tr class="lb__game"><th colspan="8" scope="rowgroup">
-              <span data-l="en">Sekiro: Shadows Die Twice, early game <small>GPT-6 Astra judge · 306 questions (269 scored for GPT-6.3 Astra)</small></span>
-              <span data-l="zh" lang="zh-CN">《只狼：影逝二度》开局流程 <small>裁判 GPT-6 Astra · 306 题（GPT-6.3 Astra 有 269 题计分）</small></span>
-            </th></tr>
-          </tbody>
-          <tbody data-game="sf6">
-            <tr class="lb__game"><th colspan="8" scope="rowgroup">
-              <span data-l="en">Street Fighter 6, Ryu vs. Ken <small>Claude Opus 5.5 judge · 611 questions</small></span>
-              <span data-l="zh" lang="zh-CN">《街头霸王6》隆对肯 <small>裁判 Claude Opus 5.5 · 611 题</small></span>
-            </th></tr>
-          </tbody>
-          <tbody data-game="celeste">
-            <tr class="lb__game"><th colspan="8" scope="rowgroup">
-              <span data-l="en">Celeste, Chapter 1 <small>GPT-6 Astra judge · 466 questions</small></span>
-              <span data-l="zh" lang="zh-CN">《蔚蓝》第一章 <small>裁判 GPT-6 Astra · 466 题</small></span>
-            </th></tr>
-          </tbody>
-        </table>
+        <div class="scores">
+          <div class="scores__games" role="group" aria-labelledby="scores-game">
+            <span id="scores-game" class="scores__sr"><span data-l="en">Game</span><span data-l="zh" lang="zh-CN">游戏</span></span>
+            <button type="button" data-game="all" aria-pressed="true"><span data-l="en">All games</span><span data-l="zh" lang="zh-CN">全部游戏</span></button>
+            <button type="button" data-game="sekiro"><span data-l="en">Sekiro</span><span data-l="zh" lang="zh-CN">只狼</span></button>
+            <button type="button" data-game="sf6"><span data-l="en">Street Fighter 6</span><span data-l="zh" lang="zh-CN">街头霸王6</span></button>
+            <button type="button" data-game="celeste"><span data-l="en">Celeste</span><span data-l="zh" lang="zh-CN">蔚蓝</span></button>
+          </div>
+          <div class="scores__controls">
+            <div class="scores__views" role="group" aria-labelledby="scores-view">
+              <span id="scores-view" class="scores__sr"><span data-l="en">Pass rates</span><span data-l="zh" lang="zh-CN">通过率</span></span>
+              <button type="button" data-view="type" aria-pressed="true"><span data-l="en">Rubric type</span><span data-l="zh" lang="zh-CN">题目类型</span></button>
+              <button type="button" data-view="source"><span data-l="en">Source</span><span data-l="zh" lang="zh-CN">题目来源</span></button>
+              <button type="button" data-view="overall"><span data-l="en">Overall</span><span data-l="zh" lang="zh-CN">总体</span></button>
+            </div>
+            <div class="scores__legend"></div>
+          </div>
+          <div class="scores__plot" aria-live="polite"></div>
+        </div>
         <figcaption>
           <span data-l="en"><b>Figure 7.</b> Pass rates by rubric category.</span>
           <span data-l="zh" lang="zh-CN"><b>图 7.</b> 各类评分准则的通过率。</span>
@@ -498,6 +474,23 @@
       </figure>
       <p data-l="en"><b>Long contexts and visual-intensive tasks:</b> Models still struggle with tasks that require long contexts and extensive visual understanding. In game development, these demands can compromise LLM agents’ ability to autonomously develop and debug full video games.</p>
       <p data-l="zh" lang="zh-CN"><b>长上下文与密集视觉任务：</b>模型在需要长上下文和大量视觉理解的任务中仍然表现不佳。在游戏开发中，这些要求可能限制 LLM 智能体自主开发和调试完整电子游戏的能力。</p>
+
+      <!-- A mechanic read wrongly from footage: Celeste checkpoint 2, one of the recordings the builder was given,
+           from 6.0 to 9.7 s. The judge failed "Dash distance" on this replay. -->
+      <figure class="figure" id="fig-3">
+        <div class="sbs">
+          <div class="sbs__labels" aria-hidden="true"><span><span data-l="en">Original</span><span data-l="zh" lang="zh-CN">原版</span></span><span><span data-l="en">Recreation</span><span data-l="zh" lang="zh-CN">复刻版</span></span></div>
+          <video poster="media/celeste-dash.webp" data-stack-poster="media/celeste-dash-stack.webp" width="1708" height="480" muted loop playsinline controls preload="none" data-autoplay aria-label="Celeste under the same inputs: the original’s dash reaches the pillar, the recreation’s falls short">
+            <source src="media/celeste-dash-stack.mp4" type="video/mp4" media="(max-width: 760px)">
+            <source src="media/celeste-dash.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span data-l="en"><b>Figure 8.</b> Celeste, under the same inputs: the original’s dash reaches the pillar, while the recreation’s falls short. The agent was given this very recording.</span>
+          <span data-l="zh" lang="zh-CN"><b>图 8.</b> 《蔚蓝》，相同输入下：原版的冲刺够到了柱子，复刻版的冲刺却差了一截。这段录像正是智能体的视频输入之一。</span>
+        </figcaption>
+      </figure>
+
       <div class="heldout-comparison">
         <figure class="figure" id="tab-heldout">
           <h3><span data-l="en">Sekiro (GPT-6.3 Astra)</span><span data-l="zh" lang="zh-CN">《只狼》（GPT-6.3 Astra）</span></h3>
@@ -511,8 +504,8 @@
             <p class="bar" data-rate="results.sekiroHeldout.1.rate" data-rate-digits="1"><span data-l="en">Held-out</span><span data-l="zh" lang="zh-CN">留出测试</span></p>
           </div>
           <figcaption>
-            <span data-l="en"><b>Figure 8.</b> Sekiro without Tripo. GPT-6.3 Astra passed 82/165 public and 18/120 held-out questions. GPT-6 Astra passed 44/165 public and 3/141 held-out questions.</span>
-            <span data-l="zh" lang="zh-CN"><b>图 8.</b> 《只狼》未使用 Tripo。GPT-6.3 Astra 公开测试通过 82/165，留出测试通过 18/120。GPT-6 Astra 公开测试通过 44/165，留出测试通过 3/141。</span>
+            <span data-l="en"><b>Figure 9.</b> Sekiro without Tripo. GPT-6.3 Astra passed 82/165 public and 18/120 held-out questions. GPT-6 Astra passed 44/165 public and 3/141 held-out questions.</span>
+            <span data-l="zh" lang="zh-CN"><b>图 9.</b> 《只狼》未使用 Tripo。GPT-6.3 Astra 公开测试通过 82/165，留出测试通过 18/120。GPT-6 Astra 公开测试通过 44/165，留出测试通过 3/141。</span>
           </figcaption>
         </figure>
         <figure class="figure" id="tab-heldout-celeste">
@@ -522,8 +515,8 @@
             <p class="bar" data-rate="results.celeste.1.rate" data-rate-digits="1"><span data-l="en">Held-out</span><span data-l="zh" lang="zh-CN">留出测试</span></p>
           </div>
           <figcaption>
-            <span data-l="en"><b>Figure 9.</b> Celeste, Chapter 1. GPT-6 Astra; public: 58/127, held-out: 102/339.</span>
-            <span data-l="zh" lang="zh-CN"><b>图 9.</b> 《蔚蓝》第一章。GPT-6 Astra；公开测试：58/127，留出测试：102/339。</span>
+            <span data-l="en"><b>Figure 10.</b> Celeste, Chapter 1. GPT-6 Astra; public: 58/127, held-out: 102/339.</span>
+            <span data-l="zh" lang="zh-CN"><b>图 10.</b> 《蔚蓝》第一章。GPT-6 Astra；公开测试：58/127，留出测试：102/339。</span>
           </figcaption>
         </figure>
       </div>
@@ -557,8 +550,8 @@
           </tbody>
         </table>
         <figcaption>
-          <span data-l="en"><b>Figure 10.</b> Confusion matrix of human labels against the judge’s verdicts (N = 245).</span>
-          <span data-l="zh" lang="zh-CN"><b>图 10.</b> 人工标注标签与自动裁判裁决结果的混淆矩阵对比（N = 245）。</span>
+          <span data-l="en"><b>Figure 11.</b> Confusion matrix of human labels against the judge’s verdicts (N = 245).</span>
+          <span data-l="zh" lang="zh-CN"><b>图 11.</b> 人工标注标签与自动裁判裁决结果的混淆矩阵对比（N = 245）。</span>
         </figcaption>
       </figure>
     </section>
